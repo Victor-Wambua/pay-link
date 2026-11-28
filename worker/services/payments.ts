@@ -27,7 +27,7 @@ import { base32, codeFromProof, newSignedId, receiptProof } from '../domain/ids'
 import { maskPhone, normalisePhone } from '../../shared/phone';
 import { nairobiDate } from '../../shared/time';
 import type { Config } from '../env';
-import { MOCK_SCENARIOS, type GatewayClient, type GatewayResponse } from '../gateway/types';
+import { MOCK_SCENARIOS, STUB_ONLY_SCENARIOS, type GatewayClient, type GatewayResponse } from '../gateway/types';
 import { auditStmt } from '../lib/audit';
 import { canonicalJson, decryptText, encryptText, hashPhone, randomBytes, randomId, sha256Hex } from '../lib/crypto';
 import { ApiError } from '../lib/http';
@@ -177,7 +177,8 @@ export async function startPayment(
 
   let scenario: string | null = null;
   if (input.scenario) {
-    if (!cfg.demoMode || cfg.gatewayKind !== 'mock' || !(MOCK_SCENARIOS as readonly string[]).includes(input.scenario))
+    const allowed: readonly string[] = cfg.localGateway ? [...MOCK_SCENARIOS, ...STUB_ONLY_SCENARIOS] : MOCK_SCENARIOS;
+    if (!cfg.demoMode || cfg.gatewayKind !== 'mock' || !allowed.includes(input.scenario))
       throw new ApiError(422, 'validation_error', 'Scenarios are only available in demo mode.', 'scenario');
     scenario = input.scenario;
   }
@@ -309,6 +310,12 @@ export async function startPayment(
     throw e;
   }
   if ((results[insertAt]?.meta.changes ?? 0) === 0) {
+    // The same submission may have been written by a parallel request a moment ago: that payment stands.
+    const raced = await db
+      .prepare('SELECT * FROM link_payments WHERE link_id = ? AND checkout_key = ?')
+      .bind(link.id, input.checkout_key)
+      .first<PaymentRow>();
+    if (raced) return replay(ctx, raced, requestHash);
     const fresh = await getLink(db, link.id);
     const why = fresh ? linkAvailability(fresh, ctx.now(), phoneHash) : 'disabled';
     if (why !== 'ok') throw availabilityError(why);

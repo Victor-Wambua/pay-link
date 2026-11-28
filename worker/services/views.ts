@@ -2,7 +2,7 @@
 import { buyerStage, attentionReasons, parseFlags, RETRYABLE } from '../domain/payment-state';
 import { fixedTotal, linkAvailability, type Availability } from '../domain/link-rules';
 import type { Config } from '../env';
-import { MOCK_SCENARIOS } from '../gateway/types';
+import { MOCK_SCENARIOS, STUB_ONLY_SCENARIOS } from '../gateway/types';
 import { giveUpAfterMs, type LinkRow, type PaymentRow } from './payments';
 
 const iso = (ms: number | null): string | null => (ms === null ? null : new Date(ms).toISOString());
@@ -12,7 +12,12 @@ export function appInfo(cfg: Config) {
     demo: cfg.demoMode,
     gateway_kind: cfg.gatewayKind,
     idle_lock_seconds: cfg.idleLockMs / 1000,
-    scenarios: cfg.demoMode && cfg.gatewayKind === 'mock' ? MOCK_SCENARIOS : [],
+    scenarios:
+      cfg.demoMode && cfg.gatewayKind === 'mock'
+        ? cfg.localGateway
+          ? [...MOCK_SCENARIOS, ...STUB_ONLY_SCENARIOS]
+          : MOCK_SCENARIOS
+        : [],
   };
 }
 

@@ -26,6 +26,8 @@ export type GatewayKind = 'mock' | 'sandbox' | 'unknown';
 export interface Config {
   gatewayUrl: string;
   gatewayKind: GatewayKind;
+  /** The gateway is a local stub (localhost or a .test host), which also accepts the stub-only scenarios. */
+  localGateway: boolean;
   gatewaySecretKey: string;
   sessionSecret: string;
   pinPepper: string;
@@ -53,6 +55,15 @@ export function gatewayKind(url: string): GatewayKind {
   return 'unknown';
 }
 
+export function isLocalGateway(url: string): boolean {
+  try {
+    const host = new URL(url).hostname;
+    return host === 'localhost' || host === '127.0.0.1' || host.endsWith('.test');
+  } catch {
+    return false;
+  }
+}
+
 /** The mock gateway times a prompt out after 90 s; the sandbox gateway after 150 s and settles a little later. */
 export const MOCK_WINDOW_MS = 90_000;
 export const SANDBOX_WINDOW_MS = 210_000;
@@ -73,6 +84,7 @@ export function loadConfig(env: Env): Config {
   return {
     gatewayUrl,
     gatewayKind: kind,
+    localGateway: isLocalGateway(gatewayUrl),
     gatewaySecretKey: need('GATEWAY_SECRET_KEY'),
     sessionSecret: need('SESSION_SECRET', 32),
     pinPepper: need('PIN_PEPPER', 16),

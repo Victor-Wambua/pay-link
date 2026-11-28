@@ -63,3 +63,6 @@ export const MOCK_SCENARIOS = [
   'late_success',
   'callback_then_query_disagree',
 ] as const;
+
+/** Scenarios only the local stub understands (stub/gateway.ts): a slow confirmation and push failures. */
+export const STUB_ONLY_SCENARIOS = ['success_slow_confirm', 'push_failed', 'push_unknown'] as const;
