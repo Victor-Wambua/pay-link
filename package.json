@@ -1,0 +1,63 @@
+{
+  "name": "pay-link",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Payment links and QR codes for social sellers: share a link, the buyer approves an M-Pesa prompt. Runs against a mock or sandbox gateway; no real money moves.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run build:web && npm run db:local && wrangler dev --port 8790",
+    "dev:web": "vite",
+    "stub": "node scripts/gateway-stub.ts",
+    "db:local": "wrangler d1 migrations apply DB --local && wrangler d1 execute DB --local --file seed/demo.sql",
+    "build:web": "vite build",
+    "build": "npm run build:web && wrangler deploy --dry-run --outdir dist/worker",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.web.json && tsc --noEmit -p tsconfig.node.json",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "npm run test:unit && npm run test:int",
+    "test:unit": "vitest run -c vitest.unit.config.ts",
+    "test:int": "vitest run",
+    "coverage": "vitest run -c vitest.unit.config.ts --coverage",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "predev": "node scripts/ensure-dev-vars.mjs",
+    "measure:pin": "node scripts/measure-pin-hash.mjs",
+    "contrast": "node scripts/contrast.mjs",
+    "audit:deps": "npm audit --omit=dev && node scripts/licenses.mjs",
+    "links": "node scripts/check-links.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "icons": "node scripts/icons.mjs",
+    "e2e:server": "node scripts/ensure-dev-vars.mjs && rm -rf .wrangler/e2e && vite build && wrangler d1 migrations apply DB --local --persist-to .wrangler/e2e && wrangler d1 execute DB --local --persist-to .wrangler/e2e --file seed/demo.sql && wrangler dev --port 8791 --persist-to .wrangler/e2e",
+    "e2e:stub": "STUB_CALLBACK_MS=1500 STUB_CONFIRM_MS=2500 STUB_TIMEOUT_S=8 STUB_LATE_MS=3000 node scripts/gateway-stub.ts"
+  },
+  "dependencies": {
+    "hono": "^4.13.23",
+    "preact": "^11.2.0",
+    "uqr": "^0.1.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@cloudflare/vitest-plugin": "^1.10.0",
+    "@cloudflare/workers-types": "^5.20261128.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "fast-check": "^4.3.0",
+    "globals": "^17.14.0",
+    "jsqr": "^1.4.0",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.0"
+  }
+}
