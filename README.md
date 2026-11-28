@@ -4,8 +4,7 @@ Payment links and QR codes for social sellers: a seller makes a link for an amou
 their number and approves an M-Pesa prompt, and the seller gets a receipt code that proves it. It runs against a mock payment
 service; no real money moves.
 
-**Live demo:** not deployed yet. The owner deploys it, and the link is added here and in the repository's About box afterwards.
-Until then, run it locally (below). | **[Source](https://github.com/Victor-Wambua/pay-link)** | **[Case study](docs/CASE-STUDY.md)** |
+**[Live demo](https://pay-link.victorwambua004.workers.dev)** (a mock payment service; sign in with the demo PIN shown on the first screen) | **[Source](https://github.com/Victor-Wambua/pay-link)** | **[Case study](docs/CASE-STUDY.md)** |
 [Decisions](docs/DECISIONS.md) | [Threat model](docs/THREATS.md) | [Acceptance](docs/ACCEPTANCE.md)
 
 <p>
@@ -200,6 +199,7 @@ The Worker serves the app and `/api/*`; D1 holds the data; a cron trigger re-che
 npm ci
 npx wrangler login
 npx wrangler d1 create pay-link                 # prints a database_id: paste it into wrangler.jsonc (d1_databases[0].database_id)
+                                                # (the demo's own id is already in wrangler.jsonc; use your own)
 npx wrangler d1 migrations apply DB --remote
 npx wrangler d1 execute DB --remote --file seed/demo.sql     # demo seller and users (skip on a real deployment, see SETUP_TOKEN)
 ```

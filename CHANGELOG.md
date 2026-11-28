@@ -3,6 +3,17 @@
 All notable changes to this project are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-11-28
+
+### Added
+
+- The demo is deployed at <https://pay-link.victorwambua004.workers.dev> (mock payment service).
+
+### Changed
+
+- A blank, whitespace-only or malformed `GATEWAY_SECRET_KEY` (the gateway accepts 8 to 200 characters with no whitespace) now shows as "not configured"
+  (`/api/health`, HTTP 503) instead of failing later at the gateway; a pasted trailing newline is trimmed.
+
 ## [0.1.0] - 2026-11-28
 
 First release. Runs against a mock payment service; no real money moves.
