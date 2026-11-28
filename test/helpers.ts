@@ -11,6 +11,12 @@ export const NOON = Date.parse('2026-11-28T09:00:00Z');
 export const TODAY = '2026-11-28';
 
 let seq = 0;
+let ipSeq = 0;
+/** A fresh documentation-range address, so one test's rate-limit counters never affect another's. */
+export function nextIp(): string {
+  ipSeq++;
+  return `100.64.${Math.floor(ipSeq / 250)}.${(ipSeq % 250) + 1}`;
+}
 
 export interface TestSeller {
   sellerId: string;
@@ -173,7 +179,7 @@ export function harness(
     app,
     env: e,
     deps,
-    client: (ip = '203.0.113.10') => new Client(h, ip),
+    client: (ip = nextIp()) => new Client(h, ip),
   };
   return h;
 }

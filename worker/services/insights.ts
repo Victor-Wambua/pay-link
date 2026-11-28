@@ -1,4 +1,5 @@
 /** The owner's figures, the needs-attention list, the day close and the CSV export. */
+import { displayCode } from '../domain/ids';
 import { attentionReasons, parseFlags } from '../domain/payment-state';
 import { countOutcomes, csvExport, repeatBuyers, successRate, type ExportRow } from '../domain/insights';
 import { addDays, isValidDate, nairobiDate, nairobiDayBounds } from '../../shared/time';
@@ -67,7 +68,7 @@ export async function paymentViews(db: D1Database, rows: PaymentRow[], now: numb
     sellerPaymentView(p, {
       linkDescription: links.get(p.link_id)?.description ?? p.description,
       internalRef: links.get(p.link_id)?.internal_ref ?? null,
-      receiptCode: codes.get(p.id) ?? null,
+      receiptCode: codes.has(p.id) ? displayCode(codes.get(p.id)!) : null,
       now,
     }),
   );
@@ -265,5 +266,7 @@ export async function exportCsvFor(ctx: Ctx, auth: Auth, day: string): Promise<s
     detail: { rows: rows.results.length },
     ipHash: ctx.ipHash,
   }).run();
-  return csvExport(rows.results);
+  return csvExport(
+    rows.results.map((r) => ({ ...r, receipt_code: r.receipt_code ? displayCode(r.receipt_code) : null })),
+  );
 }
