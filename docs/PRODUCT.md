@@ -46,11 +46,13 @@ patchy data are normal: a page that reloads halfway through a payment must not l
 ## Core flows
 
 ### 1. Seller signs in
+
 Happy path: pick my name, enter a six-digit PIN, land on today's figures.
 Failure paths: wrong PIN (tries left shown), lockout with back-off, session idle on a shared phone (locks, PIN to
 resume), no connection (message says so, nothing is lost).
 
 ### 2. Create and share a link
+
 Happy path: amount (fixed, or buyer-chosen between a minimum and a maximum), description of at most 40 characters,
 optional quantity, expiry, single-use or multi-use, an internal reference only the seller sees. Then a short URL,
 a QR code, a Share on WhatsApp button and a Copy button.
@@ -58,6 +60,7 @@ Failure paths: amount not a whole number or over the seller's limit (message bes
 description too long (counter, input kept), offline (cannot create, says so), same form submitted twice (one link).
 
 ### 3. Buyer pays
+
 Happy path: open the link, see seller name (marked "unverified seller" in this demo), description and amount, enter
 their own number, tap Pay, approve the prompt, see "Confirming" and then "Paid" with a receipt.
 Failure paths: link expired, already paid (single-use), being paid by someone else right now, link switched off or
@@ -67,6 +70,7 @@ shown again, not a second prompt), gateway asks for review (never shown as paid;
 given a reference).
 
 ### 4. Receipt and verification
+
 Happy path: after payment the buyer gets a receipt page they can save, print or share. It carries a verify code and
 a QR. The seller, or anyone, enters the code and sees whether it is a genuine paid link, for what amount, to which
 seller, without seeing the buyer's number.
@@ -74,6 +78,7 @@ Failure paths: code mistyped (says "not found", does not say how close it was), 
 code for a payment that did not succeed (never verifies).
 
 ### 5. Seller dashboard and end of day
+
 Happy path: today's collected total, number paid, success rate, links with status (active, paid, expired), recent
 payments, outcome breakdown, repeat buyers (only those who opted in), a needs-attention list, CSV export with masked
 numbers, and Close the day, which freezes that day's figures.
@@ -102,16 +107,16 @@ CSV and day close; an append-only audit log; an installable app shell for the se
 
 ## Assumptions and risks (all unvalidated)
 
-| # | Assumption or risk | How to validate with real users |
-|---|---|---|
-| A1 | Sellers will prefer a link to sending a till number. | Interview eight sellers; watch them collect five real payments each way. |
-| A2 | Buyers will open an unfamiliar link and trust a page that shows seller name, amount and description. | Moderated test with ten buyers; ask when they would stop and why. |
-| A3 | WhatsApp's in-app browser runs the app and the page is usable one-handed. | Test on three real handsets and both WhatsApp and Instagram in-app browsers. |
-| A4 | A six-digit PIN is acceptable to sellers on a shared phone. | Watch how sellers store and share the PIN; ask what they use today. |
-| A5 | The verify code is understood as "proof", more than a screenshot. | Ask sellers to verify five real and five edited receipts and see which they believe. |
-| A6 | Sellers will check "needs attention" daily. | Measure how long items sit before action in a pilot. |
-| R1 | A stranger could create a lookalike link or QR and pass it as the seller's. | Test with buyers whether they check the seller name; see THREATS.md. |
-| R2 | Seller PINs are guessable (six digits). | Rate limits and lockout reduce online guessing; a stronger credential is on the roadmap. |
+| #   | Assumption or risk                                                                                   | How to validate with real users                                                          |
+| --- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| A1  | Sellers will prefer a link to sending a till number.                                                 | Interview eight sellers; watch them collect five real payments each way.                 |
+| A2  | Buyers will open an unfamiliar link and trust a page that shows seller name, amount and description. | Moderated test with ten buyers; ask when they would stop and why.                        |
+| A3  | WhatsApp's in-app browser runs the app and the page is usable one-handed.                            | Test on three real handsets and both WhatsApp and Instagram in-app browsers.             |
+| A4  | A six-digit PIN is acceptable to sellers on a shared phone.                                          | Watch how sellers store and share the PIN; ask what they use today.                      |
+| A5  | The verify code is understood as "proof", more than a screenshot.                                    | Ask sellers to verify five real and five edited receipts and see which they believe.     |
+| A6  | Sellers will check "needs attention" daily.                                                          | Measure how long items sit before action in a pilot.                                     |
+| R1  | A stranger could create a lookalike link or QR and pass it as the seller's.                          | Test with buyers whether they check the seller name; see THREATS.md.                     |
+| R2  | Seller PINs are guessable (six digits).                                                              | Rate limits and lockout reduce online guessing; a stronger credential is on the roadmap. |
 
 ## Success measures (hypotheses, nothing measured yet)
 

@@ -1,0 +1,5 @@
+# Payment links and receipts are private capability URLs, and the app itself is a demo.
+User-agent: *
+Disallow: /p/
+Disallow: /r/
+Disallow: /api/
