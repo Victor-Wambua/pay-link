@@ -70,13 +70,16 @@ export const SANDBOX_WINDOW_MS = 210_000;
 
 export function loadConfig(env: Env): Config {
   const problems: string[] = [];
+  // A secret pasted with a trailing newline, or only whitespace, is trimmed and then judged: a blank key must show up as
+  // "not configured", not as a confusing refusal from the gateway.
   const need = (name: keyof Env, minLength = 1): string => {
     const v = env[name];
-    if (typeof v !== 'string' || v.length < minLength) {
+    const t = typeof v === 'string' ? v.trim() : '';
+    if (t.length < minLength) {
       problems.push(name);
       return '';
     }
-    return v;
+    return t;
   };
   const gatewayUrl = need('GATEWAY_URL').replace(/\/+$/, '');
   const kind = gatewayKind(gatewayUrl);
@@ -85,7 +88,7 @@ export function loadConfig(env: Env): Config {
     gatewayUrl,
     gatewayKind: kind,
     localGateway: isLocalGateway(gatewayUrl),
-    gatewaySecretKey: need('GATEWAY_SECRET_KEY'),
+    gatewaySecretKey: need('GATEWAY_SECRET_KEY', 8),
     sessionSecret: need('SESSION_SECRET', 32),
     pinPepper: need('PIN_PEPPER', 16),
     dataSecret: need('DATA_SECRET', 32),

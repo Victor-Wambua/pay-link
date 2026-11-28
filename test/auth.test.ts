@@ -224,6 +224,16 @@ describe('sessions', () => {
     expect((await h.client().get('/api/health')).body.data.configured).toBe(false);
   });
 
+  it('treats a blank or whitespace-only secret as not configured, and trims a pasted newline', async () => {
+    for (const blank of ['', '   ', '\n']) {
+      const h = harness({ env: { GATEWAY_SECRET_KEY: blank } });
+      const r = await h.client().get('/api/session');
+      expect(r.status, JSON.stringify(blank)).toBe(503);
+    }
+    const h = harness({ env: { GATEWAY_SECRET_KEY: 'sk_test_fake_gateway_key\n' } });
+    expect((await h.client().get('/api/session')).status).toBe(200);
+  });
+
   it('refuses setup when it is not enabled or the deployment already has a seller', async () => {
     const off = harness({ env: { SETUP_TOKEN: undefined } });
     expect((await off.client().post('/api/setup', { setup_token: 'x' })).status).toBe(404);
