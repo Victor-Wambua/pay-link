@@ -11,33 +11,8 @@ import { Receipt } from './screens/Receipt';
 import { Today } from './screens/Today';
 import { Verify } from './screens/Verify';
 import { t } from './strings';
+import { Banners } from './banners';
 import { A, Failed, Loading, useOnline } from './ui';
-
-function Banners(props: { boot: Boot | null; online: boolean }) {
-  const kind = props.boot?.app.gateway_kind;
-  const mock = kind === 'mock' && props.boot?.app.demo;
-  if (!mock && kind !== 'sandbox' && kind !== 'unknown' && props.online) return null;
-  return (
-    <aside class="banners" aria-label={t.banner.region}>
-      {mock && <p class="banner">{t.banner.mock}</p>}
-      {kind === 'sandbox' && (
-        <p class="banner banner-strong" role="note">
-          {t.banner.sandbox}
-        </p>
-      )}
-      {kind === 'unknown' && (
-        <p class="banner banner-strong" role="alert">
-          {t.banner.unknown}
-        </p>
-      )}
-      {!props.online && (
-        <p class="banner banner-offline" role="status">
-          {t.banner.offline}
-        </p>
-      )}
-    </aside>
-  );
-}
 
 function Logo() {
   return (
@@ -157,16 +132,17 @@ export function App() {
     </a>
   );
 
-  // Buyer-facing pages: no seller navigation, no sign-in.
+  // Buyer-facing pages: no seller navigation, no sign-in. The buyer page brings its own notices with the link, so
+  // nothing slides down after the page has appeared; the others show theirs below the content.
   if (isPublic(m)) {
     return (
       <>
         {skip}
-        <Banners boot={boot} online={online} />
         <PublicTop />
         {m.name === 'pay' && <Pay id={m.id} online={online} />}
         {m.name === 'receipt' && <Receipt id={m.id} />}
         {m.name === 'verify' && <Verify code={m.code} />}
+        {m.name !== 'pay' && <Banners app={boot?.app} online={online} />}
       </>
     );
   }
@@ -187,7 +163,7 @@ export function App() {
     return (
       <>
         {skip}
-        <Banners boot={boot} online={online} />
+        <Banners app={boot?.app} online={online} />
         <PublicTop />
         <Login
           boot={boot}
@@ -204,7 +180,7 @@ export function App() {
     return (
       <>
         {skip}
-        <Banners boot={boot} online={online} />
+        <Banners app={boot?.app} online={online} />
         <PublicTop />
         <Lock name={session.user.name} onDone={loadBoot} onSignOut={signOut} />
       </>
@@ -221,7 +197,7 @@ export function App() {
   return (
     <>
       {skip}
-      <Banners boot={boot} online={online} />
+      <Banners app={boot?.app} online={online} />
       <header class="top">
         <A href="/" class="brand">
           <Logo />

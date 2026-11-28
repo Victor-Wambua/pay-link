@@ -25,6 +25,7 @@
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm test",
     "predev": "node scripts/ensure-dev-vars.mjs",
+    "measure": "node scripts/with-servers.mjs node scripts/measure.mjs",
     "measure:pin": "node scripts/measure-pin-hash.mjs",
     "contrast": "node scripts/contrast.mjs",
     "audit:deps": "npm audit --omit=dev && node scripts/licenses.mjs",

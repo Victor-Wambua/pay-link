@@ -3,6 +3,7 @@ import { checkPhoneInput, groupPartial, groupPhone, normalisePhone } from '../..
 import { api, ApiError, newKey, type PublicLink, type PublicPayment } from '../api';
 import { kes, mmss, whenYear } from '../format';
 import { t } from '../strings';
+import { Banners } from '../banners';
 import { A, ErrorNote, Field, Loading, Money, errorText, useNow, useVisible } from '../ui';
 
 const TERMINAL = ['paid', 'failed', 'cancelled', 'needs_review', 'paid_twice', 'seller_confirmed'];
@@ -231,122 +232,129 @@ function Checkout(props: {
   const [reporting, setReporting] = useState(false);
 
   return (
-    <main id="main" class="page page-public">
-      <Tag link={link} />
-      {link.availability !== 'ok' ? (
-        <StopCard link={link} reload={props.reload} />
-      ) : (
-        <form onSubmit={submit} noValidate>
-          {sandbox && (
-            <div class="notice notice-warn">
-              <h2>{t.buyer.sandboxTitle}</h2>
-              <p>{t.buyer.sandboxBody}</p>
-              {link.total !== null && <p>{t.buyer.sandboxStandIn(kes(link.total))}</p>}
-            </div>
-          )}
-          {link.amount_mode === 'open' && (
-            <Field
-              id="amount"
-              label={t.buyer.openAmount}
-              hint={t.buyer.openAmountHint(kes(link.min_amount ?? 0), kes(link.max_amount ?? 0))}
-              error={errors.amount}
-            >
-              {(aria) => (
-                <input
-                  {...aria}
-                  type="text"
-                  inputMode="numeric"
-                  pattern="[0-9]*"
-                  autoComplete="off"
-                  enterKeyHint="next"
-                  value={amount}
-                  onInput={(e) => setAmount((e.target as HTMLInputElement).value.replace(/[^\d]/g, ''))}
-                />
-              )}
-            </Field>
-          )}
-          <Field id="phone" label={t.buyer.yourNumber} hint={t.buyer.numberHint} error={errors.phone}>
-            {(aria) => (
-              <>
-                <input
-                  {...aria}
-                  type="tel"
-                  inputMode="numeric"
-                  // The sandbox sends a real prompt: never let the browser fill a number in for the buyer.
-                  autoComplete={sandbox ? 'off' : 'tel-national'}
-                  enterKeyHint="go"
-                  value={phone}
-                  onInput={(e) => {
-                    const v = groupPartial((e.target as HTMLInputElement).value.replace(/[^\d]/g, ''));
-                    setPhone(v);
-                    if (!sandbox) props.memo.phone = v;
-                  }}
-                  onBlur={() => phone && setErrors((x) => ({ ...x, phone: validatePhone() ?? '' }))}
-                />
-                {grouped && !errors.phone && <p class="hint">{grouped}</p>}
-              </>
+    <>
+      <Banners app={link.app} online={props.online} />
+      <main id="main" class="page page-public">
+        <Tag link={link} />
+        {link.availability !== 'ok' ? (
+          <StopCard link={link} reload={props.reload} />
+        ) : (
+          <form onSubmit={submit} noValidate>
+            {sandbox && (
+              <div class="notice notice-warn">
+                <h2>{t.buyer.sandboxTitle}</h2>
+                <p>{t.buyer.sandboxBody}</p>
+                {link.total !== null && <p>{t.buyer.sandboxStandIn(kes(link.total))}</p>}
+              </div>
             )}
-          </Field>
-          {link.app.scenarios.length > 0 && (
-            <Field id="scenario" label={t.buyer.demoOutcome}>
+            {link.amount_mode === 'open' && (
+              <Field
+                id="amount"
+                label={t.buyer.openAmount}
+                hint={t.buyer.openAmountHint(kes(link.min_amount ?? 0), kes(link.max_amount ?? 0))}
+                error={errors.amount}
+              >
+                {(aria) => (
+                  <input
+                    {...aria}
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    autoComplete="off"
+                    enterKeyHint="next"
+                    value={amount}
+                    onInput={(e) => setAmount((e.target as HTMLInputElement).value.replace(/[^\d]/g, ''))}
+                  />
+                )}
+              </Field>
+            )}
+            <Field id="phone" label={t.buyer.yourNumber} hint={t.buyer.numberHint} error={errors.phone}>
               {(aria) => (
-                <select {...aria} value={scenario} onChange={(e) => setScenario((e.target as HTMLSelectElement).value)}>
-                  <option value="">{t.buyer.demoDefault}</option>
-                  {link.app.scenarios
-                    .filter((s) => s !== 'success')
-                    .map((s) => (
-                      <option key={s} value={s}>
-                        {t.buyer.scenarios[s] ?? s}
-                      </option>
-                    ))}
-                </select>
+                <>
+                  <input
+                    {...aria}
+                    type="tel"
+                    inputMode="numeric"
+                    // The sandbox sends a real prompt: never let the browser fill a number in for the buyer.
+                    autoComplete={sandbox ? 'off' : 'tel-national'}
+                    enterKeyHint="go"
+                    value={phone}
+                    onInput={(e) => {
+                      const v = groupPartial((e.target as HTMLInputElement).value.replace(/[^\d]/g, ''));
+                      setPhone(v);
+                      if (!sandbox) props.memo.phone = v;
+                    }}
+                    onBlur={() => phone && setErrors((x) => ({ ...x, phone: validatePhone() ?? '' }))}
+                  />
+                  {grouped && !errors.phone && <p class="hint">{grouped}</p>}
+                </>
               )}
             </Field>
-          )}
-          <div class="check">
-            <input
-              id="optin"
-              type="checkbox"
-              checked={optIn}
-              onChange={(e) => setOptIn((e.target as HTMLInputElement).checked)}
-            />
-            <div>
-              <label for="optin">{t.buyer.optIn}</label>
-              <p class="hint">{t.buyer.optInHint}</p>
-            </div>
-          </div>
-          {sandbox && (
+            {link.app.scenarios.length > 0 && (
+              <Field id="scenario" label={t.buyer.demoOutcome}>
+                {(aria) => (
+                  <select
+                    {...aria}
+                    value={scenario}
+                    onChange={(e) => setScenario((e.target as HTMLSelectElement).value)}
+                  >
+                    <option value="">{t.buyer.demoDefault}</option>
+                    {link.app.scenarios
+                      .filter((s) => s !== 'success')
+                      .map((s) => (
+                        <option key={s} value={s}>
+                          {t.buyer.scenarios[s] ?? s}
+                        </option>
+                      ))}
+                  </select>
+                )}
+              </Field>
+            )}
             <div class="check">
               <input
-                id="sandbox_ack"
+                id="optin"
                 type="checkbox"
-                checked={ack}
-                aria-describedby={errors.sandbox_ack ? 'sandbox_ack-err' : undefined}
-                onChange={(e) => setAck((e.target as HTMLInputElement).checked)}
+                checked={optIn}
+                onChange={(e) => setOptIn((e.target as HTMLInputElement).checked)}
               />
               <div>
-                <label for="sandbox_ack">{t.buyer.sandboxAck}</label>
-                {errors.sandbox_ack && (
-                  <p class="error" id="sandbox_ack-err" role="alert">
-                    {errors.sandbox_ack}
-                  </p>
-                )}
+                <label for="optin">{t.buyer.optIn}</label>
+                <p class="hint">{t.buyer.optInHint}</p>
               </div>
             </div>
-          )}
-          <ErrorNote error={general} />
-          {!props.online && <p class="notice notice-warn">{t.buyer.offlineSubmit}</p>}
-          <button type="submit" class="btn btn-primary btn-block" disabled={busy || !props.online}>
-            {busy
-              ? t.buyer.sending
-              : link.amount_mode === 'fixed'
-                ? t.buyer.pay(sandbox ? kes(1) : kes(link.total ?? 0))
-                : t.buyer.payOpen}
-          </button>
-        </form>
-      )}
-      <Report linkId={link.id} open={reporting} setOpen={setReporting} />
-    </main>
+            {sandbox && (
+              <div class="check">
+                <input
+                  id="sandbox_ack"
+                  type="checkbox"
+                  checked={ack}
+                  aria-describedby={errors.sandbox_ack ? 'sandbox_ack-err' : undefined}
+                  onChange={(e) => setAck((e.target as HTMLInputElement).checked)}
+                />
+                <div>
+                  <label for="sandbox_ack">{t.buyer.sandboxAck}</label>
+                  {errors.sandbox_ack && (
+                    <p class="error" id="sandbox_ack-err" role="alert">
+                      {errors.sandbox_ack}
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
+            <ErrorNote error={general} />
+            {!props.online && <p class="notice notice-warn">{t.buyer.offlineSubmit}</p>}
+            <button type="submit" class="btn btn-primary btn-block" disabled={busy || !props.online}>
+              {busy
+                ? t.buyer.sending
+                : link.amount_mode === 'fixed'
+                  ? t.buyer.pay(sandbox ? kes(1) : kes(link.total ?? 0))
+                  : t.buyer.payOpen}
+            </button>
+          </form>
+        )}
+        <Report linkId={link.id} open={reporting} setOpen={setReporting} />
+      </main>
+    </>
   );
 }
 
@@ -658,21 +666,24 @@ function Status(props: {
   }
 
   return (
-    <main id="main" class="page page-public">
-      <Tag link={{ ...link, availability: 'ok' }} />
-      <section class={`card status-card tone-${tone}`} aria-labelledby="status-h">
-        <div class={`status-big tone-${tone}`} aria-hidden="true">
-          {showSpinner ? <span class="spinner" /> : symbol}
-        </div>
-        <h2 id="status-h" ref={headingRef} tabIndex={-1}>
-          {title}
-        </h2>
-        <div class="status-body">{body}</div>
-        {!terminal && <p class="small muted">{t.buyer.wait}</p>}
-        <p class="sr-only" role="status">
-          {announce}
-        </p>
-      </section>
-    </main>
+    <>
+      <Banners app={link.app} online={props.online} />
+      <main id="main" class="page page-public">
+        <Tag link={{ ...link, availability: 'ok' }} />
+        <section class={`card status-card tone-${tone}`} aria-labelledby="status-h">
+          <div class={`status-big tone-${tone}`} aria-hidden="true">
+            {showSpinner ? <span class="spinner" /> : symbol}
+          </div>
+          <h2 id="status-h" ref={headingRef} tabIndex={-1}>
+            {title}
+          </h2>
+          <div class="status-body">{body}</div>
+          {!terminal && <p class="small muted">{t.buyer.wait}</p>}
+          <p class="sr-only" role="status">
+            {announce}
+          </p>
+        </section>
+      </main>
+    </>
   );
 }

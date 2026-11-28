@@ -20,6 +20,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      # Contrast ratios of every colour pair in both themes, computed from the design tokens.
+      - run: npm run contrast
       # Pure domain logic in plain Node; fails if line or branch coverage drops under 90 %.
       - run: npm run coverage
       # API and database tests in the Workers runtime with a real local D1 and the in-memory gateway stub.
