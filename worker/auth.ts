@@ -29,11 +29,17 @@ export async function parseToken(cfg: Config, token: string | undefined): Promis
   return timingSafeEqual(sig, await sign(cfg, sid)) ? sid : null;
 }
 
-function cookieOpts(maxAgeSeconds: number, httpOnly: boolean) {
+/**
+ * Cookies are always `Secure` on https, which is every real deployment. Over plain http (only a local `wrangler dev`) the
+ * flag is dropped, because Safari and other WebKit browsers refuse a Secure cookie there even on localhost.
+ */
+const isHttps = (c: Context<AppEnv>): boolean => new URL(c.req.url).protocol === 'https:';
+
+function cookieOpts(maxAgeSeconds: number, httpOnly: boolean, secure: boolean) {
   return {
     path: '/',
     httpOnly,
-    secure: true,
+    secure,
     sameSite: 'Strict' as const,
     maxAge: maxAgeSeconds,
   };
@@ -167,14 +173,14 @@ export async function login(c: Context<AppEnv>, userId: string, pin: string): Pr
       ipHash: c.var.ipHash,
     }),
   ]);
-  setCookie(c, SESSION_COOKIE, await sessionToken(c.var.cfg, sid), cookieOpts(SESSION_TTL_MS / 1000, true));
-  setCookie(c, CSRF_COOKIE, csrf, cookieOpts(SESSION_TTL_MS / 1000, false));
+  setCookie(c, SESSION_COOKIE, await sessionToken(c.var.cfg, sid), cookieOpts(SESSION_TTL_MS / 1000, true, isHttps(c)));
+  setCookie(c, CSRF_COOKIE, csrf, cookieOpts(SESSION_TTL_MS / 1000, false, isHttps(c)));
   return { user, csrf };
 }
 
 export function clearCookies(c: Context<AppEnv>): void {
-  deleteCookie(c, SESSION_COOKIE, { path: '/', secure: true });
-  deleteCookie(c, CSRF_COOKIE, { path: '/', secure: true });
+  deleteCookie(c, SESSION_COOKIE, { path: '/', secure: isHttps(c) });
+  deleteCookie(c, CSRF_COOKIE, { path: '/', secure: isHttps(c) });
 }
 
 interface SessionRow {

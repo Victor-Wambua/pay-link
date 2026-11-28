@@ -147,6 +147,10 @@ doubling per miss up to an hour; 20 failures per address per 15 minutes are refu
 the session. Sessions last 12 hours, lock after 3 minutes without use (status polls do not count as use), and write
 actions carry a CSRF token checked against a hash stored with the session.
 
+**Cookies and plain http.** Cookies are `HttpOnly`, `SameSite=Strict` and `Secure` on every https request, which is every real deployment. Over plain http
+(only a local `wrangler dev`) the `Secure` flag is dropped, because Safari and other WebKit engines refuse a Secure cookie there even on localhost
+(found when the WebKit run in CI could not sign in). `test/auth.test.ts` checks both cases.
+
 ## ADR 9. Limits at three levels
 
 **Context.** Mobile carriers put many people behind one address, so a tight per-address limit would block honest buyers;

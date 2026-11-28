@@ -671,7 +671,8 @@ td.num,
 th.num {
   text-align: right;
 }
-tbody tr:last-child td {
+tbody tr:last-child td,
+tbody tr:last-child th {
   border-bottom: 0;
 }
 .rowlink {

@@ -513,6 +513,9 @@ await buyerStates('dark');
 
 await browser.close();
 
+// The sandbox acknowledgement screens come from a second local Worker configured as the sandbox (it never pays).
+execFileSync('node', ['scripts/sandbox-ui.mjs'], { stdio: 'inherit' });
+
 // ---------- 6. Manifest of what was written, with sizes ----------
 const rows = [];
 let biggest = 0;

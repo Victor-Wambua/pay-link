@@ -14,171 +14,133 @@
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "pay-form-fixed",
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "pay-form-open",
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "pay-form-errors",
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "link-claimed-or-paid",
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "link-not-found",
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "receipt",
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "verify-genuine",
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "verify-not-found",
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "status-waiting",
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "status-confirming",
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "status-paid",
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "today",
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "links",
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "link-new",
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "link-new-errors",
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "share",
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "payments",
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "payment-detail",
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "dialog-close-day",
@@ -192,180 +154,140 @@
       "width": 320,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "login",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "pay-form-fixed",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "pay-form-open",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "pay-form-errors",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "link-claimed-or-paid",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "link-not-found",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "receipt",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "verify-genuine",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "verify-not-found",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "status-waiting",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "status-confirming",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "status-paid",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "today",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "links",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "link-new",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "link-new-errors",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "share",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "payments",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "payment-detail",
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "dialog-close-day",
@@ -379,180 +301,140 @@
       "width": 1440,
       "scheme": "light",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "login",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "pay-form-fixed",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "pay-form-open",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "pay-form-errors",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "link-claimed-or-paid",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "link-not-found",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "receipt",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "verify-genuine",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "verify-not-found",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "status-waiting",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "status-confirming",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "status-paid",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "today",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "links",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "link-new",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "link-new-errors",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "share",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "payments",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "payment-detail",
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "dialog-close-day",
@@ -566,180 +448,140 @@
       "width": 320,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "login",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "pay-form-fixed",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "pay-form-open",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "pay-form-errors",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "link-claimed-or-paid",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "link-not-found",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "receipt",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "verify-genuine",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "verify-not-found",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "status-waiting",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "status-confirming",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "status-paid",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "today",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "links",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "link-new",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "link-new-errors",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "share",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "payments",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "payment-detail",
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     },
     {
       "view": "dialog-close-day",
@@ -753,9 +595,7 @@
       "width": 1440,
       "scheme": "dark",
       "serious": 0,
-      "minor": [
-        "region: All page content should be contained by landmarks"
-      ]
+      "minor": []
     }
   ]
 }

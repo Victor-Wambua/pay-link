@@ -27,6 +27,26 @@ describe('signing in', () => {
     expect(r.body.data.csrf).toBeTruthy();
   });
 
+  it('drops the Secure flag only over plain http (a local run), never on https', async () => {
+    const { h, s } = await setup();
+    const res = await h.app.request(
+      'http://localhost:8790/api/auth/login',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '100.64.200.1' },
+        body: JSON.stringify({ user_id: s.owner.id, pin: s.owner.pin }),
+      },
+      h.env,
+    );
+    expect(res.status).toBe(200);
+    const cookies = res.headers.getSetCookie();
+    expect(cookies.length).toBe(2);
+    for (const c of cookies) {
+      expect(c).not.toMatch(/Secure/i);
+      expect(c).toMatch(/SameSite=Strict/i);
+    }
+  });
+
   it('says how many tries are left, then locks the person out with a back-off', async () => {
     const { h, s } = await setup();
     const c = h.client();
@@ -140,7 +160,7 @@ describe('sessions', () => {
     const cross = await c.post('/api/links', body, { Origin: 'https://evil.example' });
     expect(cross.status).toBe(403);
     expect(cross.body.error.code).toBe('bad_origin');
-    expect((await c.post('/api/links', body, { Origin: 'http://paylink.test' })).status).toBe(201);
+    expect((await c.post('/api/links', body, { Origin: 'https://paylink.test' })).status).toBe(201);
   });
 
   it('locks after inactivity, unlocks with the PIN, and a lockout there ends the session', async () => {

@@ -2,37 +2,37 @@
   "profile": "mobile: 390x844, 4x CPU, Slow 4G (1.6 Mbit/s down, 750 kbit/s up, 150 ms)",
   "pages": {
     "buyer page /p/<id>": {
-      "lcp_ms": 756,
+      "lcp_ms": 776,
       "cls": 0,
-      "transfer_kb_uncompressed_local": 39.8,
+      "transfer_kb_uncompressed_local": 39.7,
       "requests": 6,
-      "networkidle_ms": 1257,
-      "inp_proxy_ms": 56,
-      "interactions_measured": 14
+      "networkidle_ms": 1276,
+      "inp_proxy_ms": 200,
+      "interactions_measured": 16
     },
     "verify page /verify": {
-      "lcp_ms": 596,
+      "lcp_ms": 600,
       "cls": 0,
-      "transfer_kb_uncompressed_local": 39.1,
+      "transfer_kb_uncompressed_local": 39,
       "requests": 5,
-      "networkidle_ms": 1261
+      "networkidle_ms": 1270
     },
     "sign-in /": {
       "lcp_ms": 760,
       "cls": 0,
-      "transfer_kb_uncompressed_local": 39.1,
+      "transfer_kb_uncompressed_local": 39,
       "requests": 5,
-      "networkidle_ms": 1260
+      "networkidle_ms": 1261
     }
   },
   "offline_reload": {
-    "shell_visible_ms": 21,
-    "offline_notice": false
+    "shell_visible_ms": 24,
+    "offline_notice": true
   },
   "build_gzip_bytes": {
-    "shell_js": 31240,
-    "css": 4393,
-    "html": 541,
-    "first_load_total_estimate": 36174
+    "shell_js": 31251,
+    "css": 4397,
+    "html": 543,
+    "first_load_total_estimate": 36191
   }
 }

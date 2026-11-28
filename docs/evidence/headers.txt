@@ -3,16 +3,16 @@ GET /  -> 200
   x-content-type-options: nosniff
   x-frame-options: DENY
   referrer-policy: no-referrer
-  permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   strict-transport-security: max-age=31536000; includeSubDomains
   cache-control: public, max-age=0, must-revalidate
 
-GET /p/8fsej3mre4gjypx37qec  -> 200
+GET /p/d26w0j30jz57e6rfxpkv  -> 200
   content-security-policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   x-content-type-options: nosniff
   x-frame-options: DENY
   referrer-policy: no-referrer
-  permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   strict-transport-security: max-age=31536000; includeSubDomains
   x-robots-tag: noindex, nofollow
   cache-control: public, max-age=0, must-revalidate
@@ -22,7 +22,7 @@ GET /verify  -> 200
   x-content-type-options: nosniff
   x-frame-options: DENY
   referrer-policy: no-referrer
-  permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   strict-transport-security: max-age=31536000; includeSubDomains
   cache-control: public, max-age=0, must-revalidate
 
@@ -31,7 +31,7 @@ GET /r/0000000000000000000x  -> 200
   x-content-type-options: nosniff
   x-frame-options: DENY
   referrer-policy: no-referrer
-  permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   strict-transport-security: max-age=31536000; includeSubDomains
   x-robots-tag: noindex, nofollow
   cache-control: public, max-age=0, must-revalidate
@@ -43,5 +43,5 @@ GET /api/health  -> 200
   cache-control: no-store
 
 POST /api/auth/login  Set-Cookie (values removed):
-  pl_session=<value>; Max-Age=43200; Path=/; HttpOnly; Secure; SameSite=Strict
-  pl_csrf=<value>; Max-Age=43200; Path=/; Secure; SameSite=Strict
+  pl_session=<value>; Max-Age=43200; Path=/; HttpOnly; SameSite=Strict
+  pl_csrf=<value>; Max-Age=43200; Path=/; SameSite=Strict

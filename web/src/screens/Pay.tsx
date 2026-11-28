@@ -64,25 +64,31 @@ export function Pay(props: { id: string; online: boolean }) {
   if (linkError) {
     const notFound = linkError instanceof ApiError && linkError.status === 404;
     return (
-      <main id="main" class="page page-public">
-        <h1 tabIndex={-1}>{notFound ? t.buyer.stop_notFound : t.errors.generic}</h1>
-        <p>{notFound ? t.buyer.stop_notFoundBody : errorText(linkError)}</p>
-        {!notFound && (
-          <button type="button" class="btn btn-secondary" onClick={() => void loadLink()}>
-            {t.errors.tryAgain}
-          </button>
-        )}
-      </main>
+      <>
+        <Banners app={null} online={props.online} />
+        <main id="main" class="page page-public">
+          <h1 tabIndex={-1}>{notFound ? t.buyer.stop_notFound : t.errors.generic}</h1>
+          <p>{notFound ? t.buyer.stop_notFoundBody : errorText(linkError)}</p>
+          {!notFound && (
+            <button type="button" class="btn btn-secondary" onClick={() => void loadLink()}>
+              {t.errors.tryAgain}
+            </button>
+          )}
+        </main>
+      </>
     );
   }
   if (!link) {
     return (
-      <main id="main" class="page page-public">
-        <h1 class="sr-only" tabIndex={-1}>
-          {t.titles.pay}
-        </h1>
-        <Loading />
-      </main>
+      <>
+        <Banners app={null} online={props.online} />
+        <main id="main" class="page page-public">
+          <h1 class="sr-only" tabIndex={-1}>
+            {t.titles.pay}
+          </h1>
+          <Loading />
+        </main>
+      </>
     );
   }
   if (payment) {

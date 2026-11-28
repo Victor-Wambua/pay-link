@@ -32,11 +32,11 @@ numbers, sellers lose track, and screenshots are easy to fake. Pay Link replaces
 
 ## What is real and what is simulated
 
-| Real | Simulated |
-|---|---|
+| Real                                                                                                                                                          | Simulated                                                                                                                                             |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | The Worker, the database, the idempotency, the single-use claim, the receipts and their signatures, the audit log, the day close, the limits, the PIN sign-in | In mock mode (the default) the **Daraja side**: no prompt is sent and the outcome is chosen on the buyer page ("Demo outcome") or defaults to success |
-| The gateway client: the same calls, headers, polling and retries a real deployment would use, against the owner's `mpesa-gateway` | The seller's identity: the display name is set by whoever deploys the app and is shown as **unverified** |
-| Verification of a payment by the gateway (callback and STK Query) is the gateway's own; Pay Link only believes `status: succeeded` | Sample data: one demo seller, two demo users, made-up numbers |
+| The gateway client: the same calls, headers, polling and retries a real deployment would use, against the owner's `mpesa-gateway`                             | The seller's identity: the display name is set by whoever deploys the app and is shown as **unverified**                                              |
+| Verification of a payment by the gateway (callback and STK Query) is the gateway's own; Pay Link only believes `status: succeeded`                            | Sample data: one demo seller, two demo users, made-up numbers                                                                                         |
 
 A separate **sandbox** deployment can send a real prompt to a real Safaricom phone for a flat KES 1 test charge, behind an
 acknowledgement that is never remembered. Two KES 1 sandbox payments have been completed with a PIN (the owner, on their own numbers,
@@ -76,16 +76,16 @@ has not been checked.** A real shop needs its own till or paybill and Safaricom'
 
 **What the buyer's page says** (the state follows the payment, never the other way round):
 
-| The page says | When |
-|---|---|
-| Sending the request | The payment is stored; the gateway has not answered yet |
-| No answer yet | The gateway gave no clear answer. We keep re-sending the same request and say "as far as we know you have not been charged" |
-| Check your phone (countdown) | Prompt sent, no answer yet. The countdown is the gateway's own deadline |
-| Confirming your payment | M-Pesa answered; the gateway is verifying. Never shown as Paid |
-| Paid, with a receipt | Gateway `succeeded` |
-| You cancelled the prompt / No response in time / The payment did not go through | Gateway `cancelled`, `timed_out`, `failed`; a retry is offered |
-| We could not confirm this payment | Gateway `needs_review`, or no clear answer for the whole window. "Do not pay again", with a reference to show the seller |
-| This link was already paid | A second success on a single-use link (rare): reference shown for a manual reversal |
+| The page says                                                                   | When                                                                                                                        |
+| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Sending the request                                                             | The payment is stored; the gateway has not answered yet                                                                     |
+| No answer yet                                                                   | The gateway gave no clear answer. We keep re-sending the same request and say "as far as we know you have not been charged" |
+| Check your phone (countdown)                                                    | Prompt sent, no answer yet. The countdown is the gateway's own deadline                                                     |
+| Confirming your payment                                                         | M-Pesa answered; the gateway is verifying. Never shown as Paid                                                              |
+| Paid, with a receipt                                                            | Gateway `succeeded`                                                                                                         |
+| You cancelled the prompt / No response in time / The payment did not go through | Gateway `cancelled`, `timed_out`, `failed`; a retry is offered                                                              |
+| We could not confirm this payment                                               | Gateway `needs_review`, or no clear answer for the whole window. "Do not pay again", with a reference to show the seller    |
+| This link was already paid                                                      | A second success on a single-use link (rare): reference shown for a manual reversal                                         |
 
 ## Walkthrough
 
@@ -139,7 +139,7 @@ npm run measure:pin  # PBKDF2 timings behind the PIN iteration count
 ```
 
 At the release commit: **170 unit tests** (pure domain logic, plain Node, property tests with fast-check) with **100 % of lines,
-statements and functions and 97.7 % of branches** covered across `shared/` and `worker/domain/`; **141 integration tests** in the
+statements and functions and 97.7 % of branches** covered across `shared/` and `worker/domain/`; **142 integration tests** in the
 Workers runtime against a real local D1 (the single-use race, idempotency, schema triggers, failure injection, roles, limits,
 retention); **18 end-to-end tests** in Chromium (plus the core flows in Firefox and WebKit in CI); 84 axe audits. Integration tests
 were not measured for coverage. CI never calls a live gateway: the gateway is an in-memory stub in tests and a local server in e2e runs.
@@ -149,38 +149,38 @@ from the SQL, three of those tests fail and the database's unique index raises (
 
 ## What is verified, and what is not
 
-| Claim | Evidence | Status |
-|---|---|---|
-| A single-use link cannot be paid twice, including by two buyers at once | `test/single-use.test.ts`, `test/schema.test.ts`, e2e | Verified |
-| Payment creation is idempotent; reload and double tap send one prompt | `test/payments.test.ts`, `e2e/core.spec.ts` | Verified |
-| "Paid" and a receipt only when the gateway says `succeeded`; `needs_review` never applied | `unit/payment-state.test.ts`, `test/payments.test.ts`, `test/attention.test.ts` | Verified against the gateway stub and the contract in `mpesa-gateway/docs/API.md` |
-| Receipts immutable, codes unforgeable, no buyer data on verify | `test/receipts.test.ts`, `test/schema.test.ts`, `unit/ids.test.ts` | Verified |
-| The QR is scannable | `unit/qr.test.ts` decodes it with jsQR at 2, 3, 4 and 8 pixels per module and after damage | Verified in software; **not** scanned from a screen by a phone camera |
-| WhatsApp share link | `e2e/core.spec.ts` checks the `wa.me` link and its message | The link is correct; **not** opened in WhatsApp |
-| Accessibility | 84 axe audits at 320 and 1440 px in both themes, 0 serious or critical; keyboard-only flows; computed contrast | Verified for what automation and a keyboard walkthrough can show. **Screen readers not run** |
-| Real Daraja behaviour | Two small sandbox samples recorded in the gateway repository | **Not verified here**; the mock simulates it |
-| Lighthouse scores | | **Not verified** (see `docs/ACCEPTANCE.md`) |
-| Firefox, WebKit | Core flows in CI | See `docs/ACCEPTANCE.md` for the CI run |
-| Physical devices, real WhatsApp and Instagram in-app browsers | | **Not verified**; owner checklist in `docs/ACCEPTANCE.md` |
-| Cloudflare CPU time per request | | **Not measured** (a Worker cannot time itself) |
+| Claim                                                                                     | Evidence                                                                                                       | Status                                                                                       |
+| ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| A single-use link cannot be paid twice, including by two buyers at once                   | `test/single-use.test.ts`, `test/schema.test.ts`, e2e                                                          | Verified                                                                                     |
+| Payment creation is idempotent; reload and double tap send one prompt                     | `test/payments.test.ts`, `e2e/core.spec.ts`                                                                    | Verified                                                                                     |
+| "Paid" and a receipt only when the gateway says `succeeded`; `needs_review` never applied | `unit/payment-state.test.ts`, `test/payments.test.ts`, `test/attention.test.ts`                                | Verified against the gateway stub and the contract in `mpesa-gateway/docs/API.md`            |
+| Receipts immutable, codes unforgeable, no buyer data on verify                            | `test/receipts.test.ts`, `test/schema.test.ts`, `unit/ids.test.ts`                                             | Verified                                                                                     |
+| The QR is scannable                                                                       | `unit/qr.test.ts` decodes it with jsQR at 2, 3, 4 and 8 pixels per module and after damage                     | Verified in software; **not** scanned from a screen by a phone camera                        |
+| WhatsApp share link                                                                       | `e2e/core.spec.ts` checks the `wa.me` link and its message                                                     | The link is correct; **not** opened in WhatsApp                                              |
+| Accessibility                                                                             | 84 axe audits at 320 and 1440 px in both themes, 0 serious or critical; keyboard-only flows; computed contrast | Verified for what automation and a keyboard walkthrough can show. **Screen readers not run** |
+| Real Daraja behaviour                                                                     | Two small sandbox samples recorded in the gateway repository                                                   | **Not verified here**; the mock simulates it                                                 |
+| Lighthouse scores                                                                         |                                                                                                                | **Not verified** (see `docs/ACCEPTANCE.md`)                                                  |
+| Firefox, WebKit                                                                           | Core flows in CI                                                                                               | See `docs/ACCEPTANCE.md` for the CI run                                                      |
+| Physical devices, real WhatsApp and Instagram in-app browsers                             |                                                                                                                | **Not verified**; owner checklist in `docs/ACCEPTANCE.md`                                    |
+| Cloudflare CPU time per request                                                           |                                                                                                                | **Not measured** (a Worker cannot time itself)                                               |
 
 ## Failure modes
 
-| What happens | What the buyer sees and what the system does | Test |
-|---|---|---|
-| The buyer's network drops mid-payment | The payment continues at the gateway; on return the page shows the same payment. The offline notice shows and Pay is disabled | `e2e/pwa.spec.ts`, `e2e/core.spec.ts` (reload) |
-| The gateway is slow | "Sending the request"; polling at most once a second; the create is not duplicated | `test/payments.test.ts` "polls the gateway at most about once a second" |
-| The gateway cannot be reached or answers with an error page | Stored first; "No answer yet"; the same request is re-sent with the same key (2 s, 4 s, 8 s, 15 s); after the window it needs a person and nothing is sent again | `test/unreachable.test.ts` (five faults, lost answer, give-up) |
-| The callback never arrives | The gateway settles the payment at its deadline (`timed_out`) and Pay Link asks it to run its own query; the buyer can retry | `test/payments.test.ts` "a prompt nobody answers times out" |
-| The success arrives twice | One receipt: a receipt is unique per payment and the "counted" decision is made once | `test/payments.test.ts` "applies the same success twice and keeps one receipt" |
-| The success arrives late (after the timeout) | The gateway reports it for review: never applied automatically; the owner decides | `test/payments.test.ts` "a late success goes to review" |
-| The buyer reloads mid-payment | The same payment is shown; no second prompt. If browser storage is blocked, the page cannot remember it, and paying again with the same number is refused ("already waiting for your phone") | `e2e/core.spec.ts`, `test/payments.test.ts` |
-| Two buyers pay one single-use link | One wins the claim; the other is told. If both prompts are approved anyway, the second success is not counted, gets no receipt and is flagged for a manual reversal | `test/single-use.test.ts` |
-| The link expired, was switched off, is on hold, or is full | A clear stop screen; nothing is asked of the buyer. A payment already open when a link expires still settles | `test/payments.test.ts`, `test/reports.test.ts` |
-| Two staff act at once | Decisions are applied once (`already_resolved`); the day close is one row | `test/attention.test.ts`, `test/dashboard.test.ts` |
-| Storage is full or the database fails | Creating a payment is one atomic batch, so nothing is half-written; the buyer sees "Something went wrong. Try again." | The atomic batch is tested; a full disk was **not** simulated |
-| The device clock is wrong | Times that matter come from the Worker; the countdown follows the server's clock | `test/public.test.ts` "ignores times and amounts the client invents" |
-| Cookies are blocked on the seller's phone | The seller cannot stay signed in and is returned to the sign-in screen without a message (known gap; buyers need no cookies) | Not tested |
+| What happens                                                | What the buyer sees and what the system does                                                                                                                                                 | Test                                                                           |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| The buyer's network drops mid-payment                       | The payment continues at the gateway; on return the page shows the same payment. The offline notice shows and Pay is disabled                                                                | `e2e/pwa.spec.ts`, `e2e/core.spec.ts` (reload)                                 |
+| The gateway is slow                                         | "Sending the request"; polling at most once a second; the create is not duplicated                                                                                                           | `test/payments.test.ts` "polls the gateway at most about once a second"        |
+| The gateway cannot be reached or answers with an error page | Stored first; "No answer yet"; the same request is re-sent with the same key (2 s, 4 s, 8 s, 15 s); after the window it needs a person and nothing is sent again                             | `test/unreachable.test.ts` (five faults, lost answer, give-up)                 |
+| The callback never arrives                                  | The gateway settles the payment at its deadline (`timed_out`) and Pay Link asks it to run its own query; the buyer can retry                                                                 | `test/payments.test.ts` "a prompt nobody answers times out"                    |
+| The success arrives twice                                   | One receipt: a receipt is unique per payment and the "counted" decision is made once                                                                                                         | `test/payments.test.ts` "applies the same success twice and keeps one receipt" |
+| The success arrives late (after the timeout)                | The gateway reports it for review: never applied automatically; the owner decides                                                                                                            | `test/payments.test.ts` "a late success goes to review"                        |
+| The buyer reloads mid-payment                               | The same payment is shown; no second prompt. If browser storage is blocked, the page cannot remember it, and paying again with the same number is refused ("already waiting for your phone") | `e2e/core.spec.ts`, `test/payments.test.ts`                                    |
+| Two buyers pay one single-use link                          | One wins the claim; the other is told. If both prompts are approved anyway, the second success is not counted, gets no receipt and is flagged for a manual reversal                          | `test/single-use.test.ts`                                                      |
+| The link expired, was switched off, is on hold, or is full  | A clear stop screen; nothing is asked of the buyer. A payment already open when a link expires still settles                                                                                 | `test/payments.test.ts`, `test/reports.test.ts`                                |
+| Two staff act at once                                       | Decisions are applied once (`already_resolved`); the day close is one row                                                                                                                    | `test/attention.test.ts`, `test/dashboard.test.ts`                             |
+| Storage is full or the database fails                       | Creating a payment is one atomic batch, so nothing is half-written; the buyer sees "Something went wrong. Try again."                                                                        | The atomic batch is tested; a full disk was **not** simulated                  |
+| The device clock is wrong                                   | Times that matter come from the Worker; the countdown follows the server's clock                                                                                                             | `test/public.test.ts` "ignores times and amounts the client invents"           |
+| Cookies are blocked on the seller's phone                   | The seller cannot stay signed in and is returned to the sign-in screen without a message (known gap; buyers need no cookies)                                                                 | Not tested                                                                     |
 
 ## Limits and non-goals
 
@@ -206,14 +206,14 @@ npx wrangler d1 execute DB --remote --file seed/demo.sql     # demo seller and u
 
 Set the secrets (each prompts for the value; generate the random ones with `openssl rand -hex 32`):
 
-| Name | What it is |
-|---|---|
-| `GATEWAY_SECRET_KEY` | The `mpesa-gateway` merchant **secret** key (server side only) |
-| `SESSION_SECRET` | 32+ random characters. Signs session cookies |
-| `PIN_PEPPER` | 16+ random characters. Mixed into every PIN hash; keep it out of the database |
-| `DATA_SECRET` | 32+ random characters. Keys the number hash and encrypts the short-lived number |
-| `SIGNING_SECRET` | 32+ random characters. Signs link ids, receipt ids and verify codes. Changing it makes every issued link and receipt unverifiable |
-| `SETUP_TOKEN` | Optional, 16+ characters. Lets the first owner create a seller on a deployment without the demo seed |
+| Name                 | What it is                                                                                                                        |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `GATEWAY_SECRET_KEY` | The `mpesa-gateway` merchant **secret** key (server side only)                                                                    |
+| `SESSION_SECRET`     | 32+ random characters. Signs session cookies                                                                                      |
+| `PIN_PEPPER`         | 16+ random characters. Mixed into every PIN hash; keep it out of the database                                                     |
+| `DATA_SECRET`        | 32+ random characters. Keys the number hash and encrypts the short-lived number                                                   |
+| `SIGNING_SECRET`     | 32+ random characters. Signs link ids, receipt ids and verify codes. Changing it makes every issued link and receipt unverifiable |
+| `SETUP_TOKEN`        | Optional, 16+ characters. Lets the first owner create a seller on a deployment without the demo seed                              |
 
 ```bash
 for n in GATEWAY_SECRET_KEY SESSION_SECRET PIN_PEPPER DATA_SECRET SIGNING_SECRET; do npx wrangler secret put $n; done

@@ -198,7 +198,7 @@ export class Client {
     if (body !== undefined) hdrs['Content-Type'] = 'application/json';
     if (method !== 'GET' && this.csrf && !('X-CSRF-Token' in headers)) hdrs['X-CSRF-Token'] = this.csrf;
     const res = await this.h.app.request(
-      `http://paylink.test${path}`,
+      `https://paylink.test${path}`,
       {
         method,
         headers: hdrs,
