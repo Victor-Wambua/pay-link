@@ -170,9 +170,13 @@ test.describe('the core flows, in a real browser', () => {
     await page.getByRole('link', { name: 'Today' }).click();
     await expect(page.getByRole('heading', { level: 2, name: 'Collected' })).toBeVisible();
     await expect(page.locator('.ledger')).toContainText('KES');
-    await page.getByRole('button', { name: 'Close the day' }).first().click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Yes, close the day' }).click();
-    await expect(page.getByText(/Closed by Wanjiru/)).toBeVisible();
+    // All browsers share one demo database in a run, so another project may already have closed today.
+    const closed = page.getByText(/Closed by Wanjiru/);
+    if ((await closed.count()) === 0) {
+      await page.getByRole('button', { name: 'Close the day' }).first().click();
+      await page.getByRole('dialog').getByRole('button', { name: 'Yes, close the day' }).click();
+    }
+    await expect(closed).toBeVisible();
   });
 
   test('an assistant sees links and payments but not the owner’s figures', async ({ page }) => {
