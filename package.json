@@ -29,7 +29,7 @@
     "contrast": "node scripts/contrast.mjs",
     "audit:deps": "npm audit --omit=dev && node scripts/licenses.mjs",
     "links": "node scripts/check-links.mjs",
-    "screenshots": "node scripts/screenshots.mjs",
+    "screenshots": "node scripts/with-servers.mjs node scripts/screenshots.mjs",
     "icons": "node scripts/icons.mjs",
     "e2e:server": "node scripts/ensure-dev-vars.mjs && rm -rf .wrangler/e2e && vite build && wrangler d1 migrations apply DB --local --persist-to .wrangler/e2e && wrangler d1 execute DB --local --persist-to .wrangler/e2e --file seed/demo.sql && wrangler dev --port 8791 --persist-to .wrangler/e2e",
     "e2e:stub": "STUB_CALLBACK_MS=1500 STUB_CONFIRM_MS=2500 STUB_TIMEOUT_S=8 STUB_LATE_MS=3000 node scripts/gateway-stub.ts"

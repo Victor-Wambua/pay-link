@@ -1,0 +1,4 @@
+Tab order from the top of the buyer page to the number field:
+a#Skip to main content
+a#Pay Link
+input#phone

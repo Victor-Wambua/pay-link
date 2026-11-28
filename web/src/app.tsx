@@ -15,9 +15,11 @@ import { A, Failed, Loading, useOnline } from './ui';
 
 function Banners(props: { boot: Boot | null; online: boolean }) {
   const kind = props.boot?.app.gateway_kind;
+  const mock = kind === 'mock' && props.boot?.app.demo;
+  if (!mock && kind !== 'sandbox' && kind !== 'unknown' && props.online) return null;
   return (
-    <>
-      {kind === 'mock' && props.boot?.app.demo && <p class="banner">{t.banner.mock}</p>}
+    <aside class="banners" aria-label={t.banner.region}>
+      {mock && <p class="banner">{t.banner.mock}</p>}
       {kind === 'sandbox' && (
         <p class="banner banner-strong" role="note">
           {t.banner.sandbox}
@@ -33,7 +35,7 @@ function Banners(props: { boot: Boot | null; online: boolean }) {
           {t.banner.offline}
         </p>
       )}
-    </>
+    </aside>
   );
 }
 

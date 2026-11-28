@@ -152,6 +152,17 @@ h3 {
 h1:focus {
   outline: none;
 }
+.page h2 {
+  margin-top: var(--s5);
+}
+.page h2:first-child,
+.card h2,
+.notice h2,
+.try h2,
+.empty h2,
+.ledger h2 {
+  margin-top: 0;
+}
 p {
   margin: 0 0 var(--s3);
   max-width: 70ch;
@@ -193,6 +204,7 @@ p {
   text-align: center;
 }
 th.rowhead {
+  white-space: normal;
   text-transform: none;
   letter-spacing: 0;
   font-size: inherit;
@@ -288,6 +300,7 @@ th.rowhead {
   color: var(--ink);
   text-decoration: none;
   min-height: 44px;
+  white-space: nowrap;
 }
 .brand svg {
   width: 26px;
@@ -296,6 +309,8 @@ th.rowhead {
 }
 .top-actions {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: var(--s2);
   align-items: center;
 }
@@ -387,6 +402,7 @@ th.rowhead {
   width: 100%;
 }
 .btn-small {
+  white-space: nowrap;
   min-height: 44px;
   padding: 0 var(--s4);
   font-size: var(--step--1);
@@ -644,6 +660,7 @@ td {
   vertical-align: top;
 }
 th {
+  white-space: nowrap;
   font-size: 0.8125rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -663,6 +680,18 @@ tbody tr:last-child td {
 @media (max-width: 599px) {
   .hide-sm {
     display: none;
+  }
+  /* Who is signed in stays for screen readers; the header has no room for it on a phone. */
+  .who {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  td:first-child {
+    white-space: nowrap;
   }
 }
 

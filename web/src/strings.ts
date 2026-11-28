@@ -33,6 +33,7 @@ export const t = {
     assistant: 'assistant',
   },
   banner: {
+    region: 'Notices',
     mock: 'Demo. The payment service is a mock, so no prompt is sent and no real money moves.',
     sandbox:
       'Safaricom sandbox. Paying here sends a real prompt to the number entered, for a flat KES 1 test charge. Use only your own number.',

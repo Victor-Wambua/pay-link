@@ -1,0 +1,2 @@
+Hosts contacted by the browser across sign-in, link creation, a buyer payment, the receipt, verification and Today:
+localhost:8791  43 requests
