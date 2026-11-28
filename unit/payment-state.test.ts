@@ -44,7 +44,10 @@ describe('patchFromPayment', () => {
   });
 
   it('keeps a receipt number only for a verified success', () => {
-    const ok = patchFromPayment(pay({ status: 'succeeded', mpesa_receipt: 'MOCKABC123', result_desc: 'done' }), expected);
+    const ok = patchFromPayment(
+      pay({ status: 'succeeded', mpesa_receipt: 'MOCKABC123', result_desc: 'done' }),
+      expected,
+    );
     expect(ok).toMatchObject({ status: 'succeeded', receipt: 'MOCKABC123', confirming: false, resultDesc: 'done' });
     const review = patchFromPayment(pay({ status: 'needs_review', mpesa_receipt: 'MOCKABC123' }), expected);
     expect(review.receipt).toBeNull();
@@ -65,6 +68,21 @@ describe('patchFromPayment', () => {
     expect(p.flags).toContain('reference_mismatch');
   });
 
+  it('does not accept a success that has no receipt number', () => {
+    const p = patchFromPayment(pay({ status: 'succeeded' }), expected);
+    expect(p).toMatchObject({ status: 'needs_review', receipt: null });
+    expect(p.flags).toContain('no_receipt');
+  });
+
+  it('never applies a success that the gateway flags as late', () => {
+    const p = patchFromPayment(
+      pay({ status: 'succeeded', mpesa_receipt: 'MOCKABC123', flags: ['late_success'] }),
+      expected,
+    );
+    expect(p).toMatchObject({ status: 'needs_review', receipt: null });
+    expect(p.flags).toEqual(['late_success']);
+  });
+
   it('copies gateway flags and ignores odd values', () => {
     const p = patchFromPayment(pay({ flags: ['late_success', 7 as unknown as string] }), expected);
     expect(p.flags).toEqual(['late_success']);
@@ -81,7 +99,10 @@ describe('patchFromResponse', () => {
     expect(patchFromResponse(r, expected)?.status).toBe('pending');
   });
   it('treats a refusal as failed with a reason and no payment', () => {
-    const p = patchFromResponse({ kind: 'rejected', httpStatus: 422, code: 'validation_error', message: 'bad' }, expected);
+    const p = patchFromResponse(
+      { kind: 'rejected', httpStatus: 422, code: 'validation_error', message: 'bad' },
+      expected,
+    );
     expect(p).toMatchObject({ status: 'failed', reason: 'gateway_validation_error', gatewayPaymentId: null });
   });
   it('treats a rate limit as failed with a retry hint', () => {
@@ -94,7 +115,15 @@ describe('patchFromResponse', () => {
 });
 
 describe('acceptsPatch (exhaustive over every pair)', () => {
-  const all: PaymentStatus[] = ['requesting', 'pending', 'succeeded', 'failed', 'cancelled', 'timed_out', 'needs_review'];
+  const all: PaymentStatus[] = [
+    'requesting',
+    'pending',
+    'succeeded',
+    'failed',
+    'cancelled',
+    'timed_out',
+    'needs_review',
+  ];
 
   it('never moves a succeeded payment anywhere else', () => {
     for (const next of all) expect(acceptsPatch('succeeded', next)).toBe(next === 'succeeded');
@@ -142,7 +171,13 @@ describe('flags', () => {
 });
 
 describe('buyerStage', () => {
-  const base = { status: 'pending' as PaymentStatus, confirming: false, counted: false, send_failures: 0, resolution: null };
+  const base = {
+    status: 'pending' as PaymentStatus,
+    confirming: false,
+    counted: false,
+    send_failures: 0,
+    resolution: null,
+  };
   it.each([
     [{ status: 'requesting' }, 'requesting'],
     [{ status: 'requesting', send_failures: 2 }, 'no_answer'],
@@ -174,10 +209,9 @@ describe('attentionReasons', () => {
   });
   it('is empty for a healthy open payment', () => expect(attentionReasons(p(), now)).toEqual([]));
   it('lists needs_review and its flags once each', () => {
-    expect(attentionReasons(p({ status: 'needs_review', flags: ['late_success', 'late_success', 'settled_by_query'] }), now)).toEqual([
-      'needs_review',
-      'late_success',
-    ]);
+    expect(
+      attentionReasons(p({ status: 'needs_review', flags: ['late_success', 'late_success', 'settled_by_query'] }), now),
+    ).toEqual(['needs_review', 'late_success']);
   });
   it('lists a second success on a single-use link', () => {
     expect(attentionReasons(p({ status: 'succeeded', counted: false }), now)).toEqual(['paid_twice']);

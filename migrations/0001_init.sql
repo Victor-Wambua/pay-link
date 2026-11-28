@@ -247,6 +247,8 @@ CREATE TABLE reports (
   reason TEXT NOT NULL CHECK (reason IN ('scam', 'wrong_amount', 'not_the_seller', 'other')),
   note TEXT CHECK (note IS NULL OR length(note) <= 200),
   reporter_hash TEXT NOT NULL,
+  -- Set when the owner reinstates the link: reviewed reports no longer count towards a hold.
+  reviewed INTEGER NOT NULL DEFAULT 0 CHECK (reviewed IN (0, 1)),
   created_at INTEGER NOT NULL,
   UNIQUE (link_id, reporter_hash)
 );

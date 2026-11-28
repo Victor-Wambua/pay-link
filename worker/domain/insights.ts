@@ -10,14 +10,23 @@ export interface OutcomeCounts {
   waiting: number;
 }
 
-export const EMPTY_OUTCOMES: OutcomeCounts = { paid: 0, cancelled: 0, failed: 0, timed_out: 0, needs_review: 0, waiting: 0 };
+export const EMPTY_OUTCOMES: OutcomeCounts = {
+  paid: 0,
+  cancelled: 0,
+  failed: 0,
+  timed_out: 0,
+  needs_review: 0,
+  waiting: 0,
+};
 
 /** Buckets payment rows for the outcome breakdown. A succeeded but uncounted payment is shown with the reviews. */
 export function countOutcomes(rows: { status: string; counted: number }[]): OutcomeCounts {
   const out = { ...EMPTY_OUTCOMES };
   for (const r of rows) {
-    if (r.status === 'succeeded') r.counted ? out.paid++ : out.needs_review++;
-    else if (r.status === 'cancelled') out.cancelled++;
+    if (r.status === 'succeeded') {
+      if (r.counted) out.paid++;
+      else out.needs_review++;
+    } else if (r.status === 'cancelled') out.cancelled++;
     else if (r.status === 'failed') out.failed++;
     else if (r.status === 'timed_out') out.timed_out++;
     else if (r.status === 'needs_review') out.needs_review++;

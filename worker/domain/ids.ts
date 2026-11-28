@@ -96,10 +96,6 @@ export function displayCode(code: string): string {
  * (O for 0, I and L for 1). Returns null if what is left cannot be a code.
  */
 export function normaliseCode(input: string): string | null {
-  const s = input
-    .toLowerCase()
-    .replace(/[\s-]/g, '')
-    .replace(/o/g, '0')
-    .replace(/[il]/g, '1');
+  const s = input.toLowerCase().replace(/[\s-]/g, '').replace(/o/g, '0').replace(/[il]/g, '1');
   return s.length === CODE_CHARS && /^[0-9a-hjkmnp-tv-z]+$/.test(s) ? s : null;
 }

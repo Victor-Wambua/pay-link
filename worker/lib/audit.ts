@@ -3,7 +3,7 @@
  * keys or tokens into `detail`.
  */
 export interface AuditEntry {
-  shopId: string | null;
+  sellerId: string | null;
   actorId: string | null;
   action: string;
   subject?: string | null;
@@ -11,10 +11,33 @@ export interface AuditEntry {
   ipHash?: string | null;
 }
 
-export function auditStmt(db: D1Database, at: number, e: AuditEntry): D1PreparedStatement {
+/** `when` makes the entry conditional (for example: only if the row it describes was actually written). */
+export function auditStmt(
+  db: D1Database,
+  at: number,
+  e: AuditEntry,
+  when?: { sql: string; args: unknown[] },
+): D1PreparedStatement {
+  const values = [
+    e.sellerId,
+    at,
+    e.actorId,
+    e.action,
+    e.subject ?? null,
+    JSON.stringify(e.detail ?? {}),
+    e.ipHash ?? null,
+  ];
+  if (!when) {
+    return db
+      .prepare(
+        'INSERT INTO audit_log (seller_id, at, actor_id, action, subject, detail, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      )
+      .bind(...values);
+  }
   return db
     .prepare(
-      'INSERT INTO audit_log (shop_id, at, actor_id, action, subject, detail, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      `INSERT INTO audit_log (seller_id, at, actor_id, action, subject, detail, ip_hash)
+       SELECT ?, ?, ?, ?, ?, ?, ? WHERE ${when.sql}`,
     )
-    .bind(e.shopId, at, e.actorId, e.action, e.subject ?? null, JSON.stringify(e.detail ?? {}), e.ipHash ?? null);
+    .bind(...values, ...when.args);
 }

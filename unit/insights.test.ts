@@ -24,7 +24,9 @@ describe('outcomes', () => {
       settled: 4,
       percent: 75,
     });
-    expect(successRate({ paid: 0, cancelled: 0, failed: 0, timed_out: 0, needs_review: 0, waiting: 2 }).percent).toBeNull();
+    expect(
+      successRate({ paid: 0, cancelled: 0, failed: 0, timed_out: 0, needs_review: 0, waiting: 2 }).percent,
+    ).toBeNull();
   });
 
   it('keeps the rate between 0 and 100 (property)', () => {
@@ -107,7 +109,9 @@ describe('csv', () => {
     expect(lines[0]).toBe(
       'date,time_nairobi,link,internal_ref,amount_kes,outcome,buyer_number_masked,mpesa_receipt,verify_code,resolution',
     );
-    expect(lines[1]).toBe('2026-11-28,12:00,"Sandals, black",\'=cmd,1500,succeeded,07** *** 678,MOCKABC123,K7M29-QXD4H,');
+    expect(lines[1]).toBe(
+      '2026-11-28,12:00,"Sandals, black",\'=cmd,1500,succeeded,07** *** 678,MOCKABC123,K7M29-QXD4H,',
+    );
     expect(lines[2]).toContain(',paid_twice,,MOCKDEF456,,acknowledged');
     expect(lines[3]).not.toContain('SHOULDNOTSHOW');
     expect(csv.endsWith('\r\n')).toBe(true);

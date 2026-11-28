@@ -7,14 +7,17 @@ export const DEFAULT_MAX_LINK_KES = 50_000;
 export const SANDBOX_CHARGE_KES = 1;
 
 export type AmountCheck =
-  | { ok: true; amount: number }
-  | { ok: false; reason: 'empty' | 'not_whole' | 'too_small' | 'too_large' };
+  { ok: true; amount: number } | { ok: false; reason: 'empty' | 'not_whole' | 'too_small' | 'too_large' };
 
 /** Validates a whole-shilling amount from a form or an API body between `min` and `max` inclusive. */
 export function checkWholeKes(input: unknown, min: number, max: number): AmountCheck {
   if (input === '' || input === null || input === undefined) return { ok: false, reason: 'empty' };
   const n =
-    typeof input === 'number' ? input : typeof input === 'string' && /^\s*\d{1,9}\s*$/.test(input) ? Number(input) : NaN;
+    typeof input === 'number'
+      ? input
+      : typeof input === 'string' && /^\s*\d{1,9}\s*$/.test(input)
+        ? Number(input)
+        : NaN;
   if (!Number.isSafeInteger(n)) return { ok: false, reason: 'not_whole' };
   if (n < min) return { ok: false, reason: 'too_small' };
   if (n > max) return { ok: false, reason: 'too_large' };

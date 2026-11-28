@@ -22,11 +22,17 @@ export function errorBody(e: ApiError) {
   };
 }
 
+/** Request bodies are small: anything larger than this is refused before it is parsed. */
+export const MAX_BODY_CHARS = 8192;
+
 export async function readJson(req: Request): Promise<Record<string, unknown>> {
   let body: unknown;
   try {
-    body = await req.json();
-  } catch {
+    const raw = await req.text();
+    if (raw.length > MAX_BODY_CHARS) throw new ApiError(413, 'too_large', 'That request is too large.');
+    body = JSON.parse(raw);
+  } catch (e) {
+    if (e instanceof ApiError) throw e;
     throw new ApiError(400, 'invalid_json', 'Body is not JSON.');
   }
   if (!body || typeof body !== 'object' || Array.isArray(body))

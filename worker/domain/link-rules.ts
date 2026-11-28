@@ -40,7 +40,8 @@ const bad = (field: LinkField, message: string): LinkCheck => ({ ok: false, fiel
 
 // A description is shown to a buyer, so it must not be a way to smuggle in a second site or a phone number to pay.
 const LOOKS_LIKE_LINK = /(https?:|www\.|\b[a-z0-9-]{2,}\.(com|co|ke|link|me|ly|app|io|net|org|info|xyz|tk)\b|\/\/)/i;
-const CONTROL_CHARS = /[\u0000-\u001f\u007f​-‏‪-‮⁦-⁩]/;
+// Control characters and invisible format characters (zero-width spaces, direction overrides).
+const CONTROL_CHARS = /[\p{Cc}\p{Cf}]/u;
 // Checked on the text with spaces and hyphens removed, so "send to 0712 345 678" and "sendto0712345678" both match.
 const LOOKS_LIKE_NUMBER_TO_PAY = /(?<!\d)(?:\+?254|0)[17]\d{8}(?!\d)/;
 
@@ -86,7 +87,8 @@ export function checkLinkInput(input: Record<string, unknown>, maxLinkKes: numbe
       if (!q.ok) return bad('quantity', `Quantity is a whole number from 1 to ${MAX_QUANTITY}.`);
       quantity = q.amount;
     }
-    if (unit * quantity > cap) return bad('unit_amount', `The total, ${unit * quantity}, is over your limit of ${cap}.`);
+    if (unit * quantity > cap)
+      return bad('unit_amount', `The total, ${unit * quantity}, is over your limit of ${cap}.`);
   } else {
     const lo = checkWholeKes(input.min_amount, 1, cap);
     if (!lo.ok) return bad('min_amount', amountMessage(lo.reason, 1, cap));
@@ -171,8 +173,7 @@ export function linkAvailability(link: LinkState, now: number, phoneHash: string
 }
 
 export type BuyerAmount =
-  | { ok: true; listAmount: number; charge: number }
-  | { ok: false; field: 'amount'; message: string };
+  { ok: true; listAmount: number; charge: number } | { ok: false; field: 'amount'; message: string };
 
 /**
  * What a buyer will be charged. A fixed link ignores any amount the client sends. An open link takes a whole-shilling

@@ -43,7 +43,17 @@ describe('signed ids', () => {
   });
 
   it('refuses malformed input without throwing', async () => {
-    for (const bad of [undefined, null, 42, '', 'short', 'x'.repeat(20), 'a'.repeat(19), 'A'.repeat(20), 'ü'.repeat(20)])
+    for (const bad of [
+      undefined,
+      null,
+      42,
+      '',
+      'short',
+      'x'.repeat(20),
+      'a'.repeat(19),
+      'A'.repeat(20),
+      'ü'.repeat(20),
+    ])
       expect(await isSignedId(SECRET, 'link', bad)).toBe(false);
   });
 
@@ -92,14 +102,18 @@ describe('receipt proofs and verify codes', () => {
 
   it('makes a 10-character code that a person can type back (property)', async () => {
     await fc.assert(
-      fc.asyncProperty(fc.integer({ min: 1, max: 150000 }), fc.string({ minLength: 8, maxLength: 12 }), async (amount, r) => {
-        const proof = await receiptProof(SECRET, { ...fields, amount, mpesaReceipt: r });
-        const code = codeFromProof(proof);
-        expect(code).toHaveLength(10);
-        expect(normaliseCode(displayCode(code))).toBe(code);
-        expect(normaliseCode(displayCode(code).toLowerCase())).toBe(code);
-        expect(normaliseCode(` ${displayCode(code)} `)).toBe(code);
-      }),
+      fc.asyncProperty(
+        fc.integer({ min: 1, max: 150000 }),
+        fc.string({ minLength: 8, maxLength: 12 }),
+        async (amount, r) => {
+          const proof = await receiptProof(SECRET, { ...fields, amount, mpesaReceipt: r });
+          const code = codeFromProof(proof);
+          expect(code).toHaveLength(10);
+          expect(normaliseCode(displayCode(code))).toBe(code);
+          expect(normaliseCode(displayCode(code).toLowerCase())).toBe(code);
+          expect(normaliseCode(` ${displayCode(code)} `)).toBe(code);
+        },
+      ),
       { numRuns: 50 },
     );
   });

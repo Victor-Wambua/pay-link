@@ -27,6 +27,7 @@ export const ATTENTION_FLAGS = [
   'reference_mismatch',
   'paid_twice',
   'over_limit',
+  'no_receipt',
 ] as const;
 
 export interface PaymentPatch {
@@ -90,9 +91,18 @@ export function patchFromPayment(p: GatewayPayment, expected: Expected): Payment
     expiresAt: Number.isFinite(expires) ? expires : null,
     reason: null,
   };
-  const mismatch = p.amount !== expected.amount ? 'amount_mismatch' : p.reference !== expected.reference ? 'reference_mismatch' : null;
+  const mismatch =
+    p.amount !== expected.amount ? 'amount_mismatch' : p.reference !== expected.reference ? 'reference_mismatch' : null;
   if (mismatch) {
     return { ...base, status: 'needs_review', confirming: false, receipt: null, flags: [...flags, mismatch] };
+  }
+  // A late success is never applied automatically: the gateway reports it for review, and so do we.
+  if (p.status === 'succeeded' && flags.includes('late_success')) {
+    return { ...base, status: 'needs_review', confirming: false, receipt: null, flags };
+  }
+  // A success with no M-Pesa receipt number cannot be shown or verified, so it is not accepted as one.
+  if (p.status === 'succeeded' && !p.mpesa_receipt) {
+    return { ...base, status: 'needs_review', confirming: false, receipt: null, flags: [...flags, 'no_receipt'] };
   }
   return {
     ...base,
