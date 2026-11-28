@@ -1,22 +1,22 @@
-204 screenshots, largest 320 KB (limit 400 KB)
- 283 KB  links-1024-dark.png
- 281 KB  links-1024-light.png
- 286 KB  links-1280-dark.png
- 284 KB  links-1280-light.png
- 281 KB  links-1440-dark.png
- 278 KB  links-1440-light.png
- 286 KB  links-1920-dark.png
- 284 KB  links-1920-light.png
- 216 KB  links-320-dark.png
- 215 KB  links-320-light.png
- 209 KB  links-360-dark.png
- 208 KB  links-360-light.png
- 210 KB  links-390-dark.png
- 209 KB  links-390-light.png
- 210 KB  links-412-dark.png
- 209 KB  links-412-light.png
- 266 KB  links-768-dark.png
- 263 KB  links-768-light.png
+204 screenshots, largest 318 KB (limit 400 KB)
+ 275 KB  links-1024-dark.png
+ 274 KB  links-1024-light.png
+ 278 KB  links-1280-dark.png
+ 277 KB  links-1280-light.png
+ 272 KB  links-1440-dark.png
+ 270 KB  links-1440-light.png
+ 278 KB  links-1920-dark.png
+ 276 KB  links-1920-light.png
+ 213 KB  links-320-dark.png
+ 211 KB  links-320-light.png
+ 212 KB  links-360-dark.png
+ 211 KB  links-360-light.png
+ 207 KB  links-390-dark.png
+ 205 KB  links-390-light.png
+ 207 KB  links-412-dark.png
+ 206 KB  links-412-light.png
+ 258 KB  links-768-dark.png
+ 256 KB  links-768-light.png
   96 KB  login-1024-dark.png
   96 KB  login-1024-light.png
   98 KB  login-1280-dark.png
@@ -43,15 +43,15 @@
   58 KB  paid-1440-light.png
   60 KB  paid-1920-dark.png
   60 KB  paid-1920-light.png
-  49 KB  paid-320-dark.png
+  48 KB  paid-320-dark.png
   49 KB  paid-320-light.png
   49 KB  paid-360-dark.png
   49 KB  paid-360-light.png
-  50 KB  paid-390-dark.png
+  49 KB  paid-390-dark.png
   50 KB  paid-390-light.png
   50 KB  paid-412-dark.png
   50 KB  paid-412-light.png
-  55 KB  paid-768-dark.png
+  54 KB  paid-768-dark.png
   55 KB  paid-768-light.png
   71 KB  pay-1024-dark.png
   71 KB  pay-1024-light.png
@@ -71,62 +71,62 @@
   67 KB  pay-412-light.png
   69 KB  pay-768-dark.png
   69 KB  pay-768-light.png
-  97 KB  payments-1024-dark.png
-  96 KB  payments-1024-light.png
-  99 KB  payments-1280-dark.png
-  98 KB  payments-1280-light.png
-  97 KB  payments-1440-dark.png
-  96 KB  payments-1440-light.png
- 100 KB  payments-1920-dark.png
-  99 KB  payments-1920-light.png
-  76 KB  payments-320-dark.png
-  75 KB  payments-320-light.png
-  74 KB  payments-360-dark.png
-  74 KB  payments-360-light.png
+  95 KB  payments-1024-dark.png
+  94 KB  payments-1024-light.png
+  97 KB  payments-1280-dark.png
+  96 KB  payments-1280-light.png
+  95 KB  payments-1440-dark.png
+  94 KB  payments-1440-light.png
+  98 KB  payments-1920-dark.png
+  97 KB  payments-1920-light.png
+  77 KB  payments-320-dark.png
+  77 KB  payments-320-light.png
+  76 KB  payments-360-dark.png
+  75 KB  payments-360-light.png
   75 KB  payments-390-dark.png
-  75 KB  payments-390-light.png
-  73 KB  payments-412-dark.png
-  73 KB  payments-412-light.png
-  94 KB  payments-768-dark.png
-  94 KB  payments-768-light.png
+  74 KB  payments-390-light.png
+  74 KB  payments-412-dark.png
+  74 KB  payments-412-light.png
+  93 KB  payments-768-dark.png
+  92 KB  payments-768-light.png
   84 KB  receipt-1024-dark.png
   84 KB  receipt-1024-light.png
-  86 KB  receipt-1280-dark.png
+  85 KB  receipt-1280-dark.png
   85 KB  receipt-1280-light.png
   87 KB  receipt-1440-dark.png
   87 KB  receipt-1440-light.png
-  90 KB  receipt-1920-dark.png
-  90 KB  receipt-1920-light.png
+  89 KB  receipt-1920-dark.png
+  89 KB  receipt-1920-light.png
   75 KB  receipt-320-dark.png
-  74 KB  receipt-320-light.png
+  75 KB  receipt-320-light.png
   76 KB  receipt-360-dark.png
   75 KB  receipt-360-light.png
-  76 KB  receipt-390-dark.png
+  75 KB  receipt-390-dark.png
   75 KB  receipt-390-light.png
   75 KB  receipt-412-dark.png
   75 KB  receipt-412-light.png
-  82 KB  receipt-768-dark.png
+  81 KB  receipt-768-dark.png
   81 KB  receipt-768-light.png
- 114 KB  share-1024-dark.png
- 113 KB  share-1024-light.png
- 116 KB  share-1280-dark.png
- 115 KB  share-1280-light.png
- 117 KB  share-1440-dark.png
- 117 KB  share-1440-light.png
- 121 KB  share-1920-dark.png
- 120 KB  share-1920-light.png
-  94 KB  share-320-dark.png
-  94 KB  share-320-light.png
-  95 KB  share-360-dark.png
-  94 KB  share-360-light.png
-  95 KB  share-390-dark.png
-  95 KB  share-390-light.png
-  94 KB  share-412-dark.png
-  94 KB  share-412-light.png
- 109 KB  share-768-dark.png
- 108 KB  share-768-light.png
+ 112 KB  share-1024-dark.png
+ 111 KB  share-1024-light.png
+ 114 KB  share-1280-dark.png
+ 113 KB  share-1280-light.png
+ 116 KB  share-1440-dark.png
+ 115 KB  share-1440-light.png
+ 119 KB  share-1920-dark.png
+ 118 KB  share-1920-light.png
+  91 KB  share-320-dark.png
+  91 KB  share-320-light.png
+  91 KB  share-360-dark.png
+  91 KB  share-360-light.png
+  92 KB  share-390-dark.png
+  91 KB  share-390-light.png
+  91 KB  share-412-dark.png
+  90 KB  share-412-light.png
+ 107 KB  share-768-dark.png
+ 106 KB  share-768-light.png
   44 KB  states/cancelled-light.png
- 320 KB  states/close-day-confirm-light.png
+ 318 KB  states/close-day-confirm-light.png
   53 KB  states/confirming-dark.png
   53 KB  states/confirming-light.png
   50 KB  states/failed-light.png
@@ -134,13 +134,13 @@
   44 KB  states/link-expired-light.png
   43 KB  states/link-full-light.png
   41 KB  states/link-held-light.png
-  77 KB  states/link-long-text-light.png
-  82 KB  states/link-new-errors-light.png
-  25 KB  states/link-not-found-light.png
+  76 KB  states/link-long-text-light.png
+  83 KB  states/link-new-errors-light.png
+  19 KB  states/link-not-found-light.png
   41 KB  states/link-off-light.png
   45 KB  states/link-paid-light.png
-  45 KB  states/links-empty-light.png
- 282 KB  states/links-many-light.png
+  41 KB  states/links-empty-light.png
+ 272 KB  states/links-many-light.png
   28 KB  states/locked-light.png
   92 KB  states/login-light.png
   54 KB  states/needs-review-light.png
@@ -155,11 +155,11 @@
   60 KB  states/pay-form-light.png
   69 KB  states/pay-landscape-light.png
  157 KB  states/pay-text-200-light.png
-  99 KB  states/payment-needs-review-light.png
-  37 KB  states/payments-empty-light.png
-  36 KB  states/payments-zero-results-light.png
-  77 KB  states/receipt-forget-light.png
-  58 KB  states/receipt-print-light.png
+ 103 KB  states/payment-needs-review-light.png
+  34 KB  states/payments-empty-light.png
+  33 KB  states/payments-zero-results-light.png
+  74 KB  states/receipt-forget-light.png
+  57 KB  states/receipt-print-light.png
   96 KB  states/report-light.png
   55 KB  states/timed-out-light.png
  175 KB  states/today-empty-light.png
@@ -167,39 +167,39 @@
   62 KB  states/waiting-dark.png
   62 KB  states/waiting-light.png
   64 KB  states/waiting-reduced-motion-light.png
- 257 KB  today-1024-dark.png
- 258 KB  today-1024-light.png
- 261 KB  today-1280-dark.png
- 261 KB  today-1280-light.png
- 267 KB  today-1440-dark.png
- 267 KB  today-1440-light.png
- 272 KB  today-1920-dark.png
- 272 KB  today-1920-light.png
+ 256 KB  today-1024-dark.png
+ 256 KB  today-1024-light.png
+ 260 KB  today-1280-dark.png
+ 260 KB  today-1280-light.png
+ 266 KB  today-1440-dark.png
+ 266 KB  today-1440-light.png
+ 271 KB  today-1920-dark.png
+ 271 KB  today-1920-light.png
  247 KB  today-320-dark.png
- 246 KB  today-320-light.png
- 242 KB  today-360-dark.png
- 241 KB  today-360-light.png
- 243 KB  today-390-dark.png
+ 247 KB  today-320-light.png
+ 243 KB  today-360-dark.png
+ 243 KB  today-360-light.png
+ 244 KB  today-390-dark.png
  243 KB  today-390-light.png
- 238 KB  today-412-dark.png
- 239 KB  today-412-light.png
+ 243 KB  today-412-dark.png
+ 243 KB  today-412-light.png
  255 KB  today-768-dark.png
- 256 KB  today-768-light.png
+ 255 KB  today-768-light.png
   71 KB  verify-1024-dark.png
   71 KB  verify-1024-light.png
   72 KB  verify-1280-dark.png
-  73 KB  verify-1280-light.png
+  72 KB  verify-1280-light.png
   74 KB  verify-1440-dark.png
   74 KB  verify-1440-light.png
   75 KB  verify-1920-dark.png
-  76 KB  verify-1920-light.png
-  65 KB  verify-320-dark.png
-  65 KB  verify-320-light.png
+  75 KB  verify-1920-light.png
+  64 KB  verify-320-dark.png
+  64 KB  verify-320-light.png
   66 KB  verify-360-dark.png
   66 KB  verify-360-light.png
   65 KB  verify-390-dark.png
   65 KB  verify-390-light.png
-  66 KB  verify-412-dark.png
-  66 KB  verify-412-light.png
+  65 KB  verify-412-dark.png
+  65 KB  verify-412-light.png
   70 KB  verify-768-dark.png
   70 KB  verify-768-light.png
