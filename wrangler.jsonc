@@ -19,8 +19,7 @@
     {
       "binding": "DB",
       "database_name": "pay-link",
-      // PLACEHOLDER. Replace with the id printed by `npx wrangler d1 create pay-link` (see README, "Deploy").
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "cac7cd62-260b-4a36-a0ad-bd8bda29a906",
       "migrations_dir": "migrations",
     },
   ],
