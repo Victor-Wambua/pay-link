@@ -81,6 +81,9 @@ export function loadConfig(env: Env): Config {
     }
     return t;
   };
+  const gatewayKey = need('GATEWAY_SECRET_KEY', 8);
+  // The gateway only accepts a key of 8 to 200 characters with no whitespace; a pasted sentence or two lines is not one.
+  if (gatewayKey && !/^\S{8,200}$/.test(gatewayKey)) problems.push('GATEWAY_SECRET_KEY');
   const gatewayUrl = need('GATEWAY_URL').replace(/\/+$/, '');
   const kind = gatewayKind(gatewayUrl);
   const idle = Number(env.IDLE_LOCK_SECONDS ?? '180');
@@ -88,7 +91,7 @@ export function loadConfig(env: Env): Config {
     gatewayUrl,
     gatewayKind: kind,
     localGateway: isLocalGateway(gatewayUrl),
-    gatewaySecretKey: need('GATEWAY_SECRET_KEY', 8),
+    gatewaySecretKey: gatewayKey,
     sessionSecret: need('SESSION_SECRET', 32),
     pinPepper: need('PIN_PEPPER', 16),
     dataSecret: need('DATA_SECRET', 32),

@@ -230,6 +230,10 @@ describe('sessions', () => {
       const r = await h.client().get('/api/session');
       expect(r.status, JSON.stringify(blank)).toBe(503);
     }
+    for (const malformed of ['two words here', 'line one\nline two', 'x'.repeat(201)]) {
+      const h = harness({ env: { GATEWAY_SECRET_KEY: malformed } });
+      expect((await h.client().get('/api/session')).status, malformed.slice(0, 12)).toBe(503);
+    }
     const h = harness({ env: { GATEWAY_SECRET_KEY: 'sk_test_fake_gateway_key\n' } });
     expect((await h.client().get('/api/session')).status).toBe(200);
   });
