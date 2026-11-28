@@ -21,6 +21,13 @@ export default defineConfig({
       name: 'phone',
       use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, launchOptions: { executablePath } },
     },
+    // The other two engines run the core flows in CI (ENGINES=all). The builder's machine had Chromium only.
+    ...(process.env.ENGINES === 'all'
+      ? [
+          { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 390, height: 844 } } },
+          { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 390, height: 844 } } },
+        ]
+      : []),
   ],
   webServer: [
     {

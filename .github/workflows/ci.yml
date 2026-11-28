@@ -55,11 +55,33 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       # Starts the local gateway stub and `wrangler dev` (fake .dev.vars from .dev.vars.example). No real gateway.
-      - run: npm run test:e2e
+      - run: npm run test:e2e -- --project=phone
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: playwright-report
+          path: test-results
+          retention-days: 7
+
+  engines:
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps firefox webkit
+      # The core buyer and seller flows in Firefox and WebKit.
+      - run: npx playwright test --project=firefox --project=webkit e2e/core.spec.ts
+        env:
+          ENGINES: all
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-engines-report
           path: test-results
           retention-days: 7
 
