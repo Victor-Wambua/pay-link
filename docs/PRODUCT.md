@@ -134,8 +134,8 @@ This is not legal advice; confirm with a professional.
   kept as a keyed hash and a masked copy; the full number is held encrypted for at most two hours, only while a
   payment may need re-sending, and deleted when the payment settles. The hash is cleared after 24 hours unless the
   buyer ticked the opt-in to be recognised as a repeat buyer. A buyer can delete their number from the receipt page.
-  Payment records are kept for 13 months (an assumption, to match typical business record-keeping; confirm with a
-  professional) and then deleted.
+  Every trace of a number is cleared after 13 months (an assumption, to match typical business record-keeping; confirm with a
+  professional). The payment record itself, which holds no number, is kept as a money record.
 - **Consent.** Repeat-buyer recognition is off unless the buyer ticks a plain-language box for that payment.
 - **Fair treatment.** The buyer page says clearly who is asking, how much and what for. It never uses countdown
   pressure, never hides a cancel path and never pre-ticks consent.
