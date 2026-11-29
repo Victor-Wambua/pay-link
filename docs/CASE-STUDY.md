@@ -66,7 +66,7 @@ raises. That mutation check is recorded in `docs/ACCEPTANCE.md`.
 | Shell JavaScript, gzipped                                  | 31.5 KB (budget 150 KB); first load about 36 KB gzipped in total                                                                              |
 | Buyer page, mobile profile (4x CPU, Slow 4G), local Worker | LCP 776 ms, layout shift 0, slowest tap while paying 56 to 200 ms across three runs (a proxy for INP; the top of that range is at the budget) |
 | Offline reload of the shell                                | visible in 24 ms                                                                                                                              |
-| Unit tests (pure logic)                                    | 170, covering 100 % of lines and 97.7 % of branches of `shared/` and `worker/domain/`                                                         |
+| Unit tests (pure logic)                                    | 174, covering 100 % of lines and 97.7 % of branches of `shared/` and `worker/domain/`                                                         |
 | Integration tests (Workers runtime, real D1)               | 142                                                                                                                                           |
 | End-to-end tests (Chromium)                                | 18; plus 84 axe audits with 0 serious or critical issues                                                                                      |
 | Production dependencies                                    | 3, all MIT; `npm audit`: 0 vulnerabilities                                                                                                    |

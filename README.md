@@ -120,7 +120,7 @@ npm run dev        # terminal 2: builds the app, applies migrations and the seed
 ```
 
 Open `http://localhost:8790`. Sign in as **Wanjiru** (owner, PIN `246810`) or **Kamau** (assistant, PIN `135792`): the demo PINs are shown on
-the sign-in screen, in demo mode only. Add the sample links from Today or Links, open a link's buyer page in a second tab and pay.
+the sign-in screen, in demo mode only. Add the sample links from Today or Links, open a link's buyer page in a second tab and pay. In demo mode, Today has **Reset demo data** (owner only, with a confirm step).
 `npm run dev` creates `.dev.vars` from `.dev.vars.example` (fake values only) the first time.
 
 ## Tests
@@ -137,10 +137,10 @@ npm run audit:deps   # npm audit and licences of production dependencies
 npm run measure:pin  # PBKDF2 timings behind the PIN iteration count
 ```
 
-At the release commit: **170 unit tests** (pure domain logic, plain Node, property tests with fast-check) with **100 % of lines,
-statements and functions and 97.7 % of branches** covered across `shared/` and `worker/domain/`; **142 integration tests** in the
+At the release commit: **174 unit tests** (pure domain logic, plain Node, property tests with fast-check) with **100 % of lines,
+statements and functions and 97.7 % of branches** covered across `shared/` and `worker/domain/`; **152 integration tests** in the
 Workers runtime against a real local D1 (the single-use race, idempotency, schema triggers, failure injection, roles, limits,
-retention); **18 end-to-end tests** in Chromium (plus the core flows in Firefox and WebKit in CI); 84 axe audits. Integration tests
+retention); **20 end-to-end tests** in Chromium (plus the core flows in Firefox and WebKit in CI); 84 axe audits. Integration tests
 were not measured for coverage. CI never calls a live gateway: the gateway is an in-memory stub in tests and a local server in e2e runs.
 
 The single-use race is the test I would look at first: [`test/single-use.test.ts`](test/single-use.test.ts). With the "counted" guard removed
@@ -181,6 +181,18 @@ from the SQL, three of those tests fail and the database's unique index raises (
 | The device clock is wrong                                   | Times that matter come from the Worker; the countdown follows the server's clock                                                                                                             | `test/public.test.ts` "ignores times and amounts the client invents"           |
 | Cookies are blocked on the seller's phone                   | The seller cannot stay signed in and is returned to the sign-in screen without a message (known gap; buyers need no cookies)                                                                 | Not tested                                                                     |
 
+## The demo resets itself
+
+A demo is shared: anyone who signs in as the owner sees what the last visitor did, and "Close the day" cannot be undone. So a deployment with `DEMO_MODE="true"`
+goes back to its seed **every night at Nairobi midnight**, and the owner can do it at any time from Today (**Reset demo data**, behind a confirm step, recorded in the audit log).
+A reset deletes every link, payment, receipt and closed day (so a closed day is open again), clears counters and lockouts, and makes the three sample links again.
+The seller, the users and the audit log are kept. It is one database transaction, and a deployment that is not in demo mode refuses it.
+
+The nightly run is **not a second cron trigger**: it is done by the every-minute job the app already has, so each Worker still uses exactly **one** Cron Trigger
+(Cloudflare's free plan allows 5 per account across all Workers). Receipts, payments, links and day closes stay undeletable by trigger; the reset raises a flag that only its
+own transaction sees (`migrations/0002_demo_reset.sql`, [`docs/OPERATIONS.md`](docs/OPERATIONS.md), ADR 15).
+Tests: [`test/demo-reset.test.ts`](test/demo-reset.test.ts), [`e2e/demo-reset.spec.ts`](e2e/demo-reset.spec.ts).
+
 ## Limits and non-goals
 
 - Pay Link never holds or moves money, and has **no refunds**. If a payment must be returned, the seller reverses it in M-Pesa (the
@@ -200,7 +212,7 @@ npm ci
 npx wrangler login
 npx wrangler d1 create pay-link                 # prints a database_id: paste it into wrangler.jsonc (d1_databases[0].database_id)
                                                 # (the demo's own id is already in wrangler.jsonc; use your own)
-npx wrangler d1 migrations apply DB --remote
+npx wrangler d1 migrations apply DB --remote      # on an update, apply new migrations before `wrangler deploy` (docs/OPERATIONS.md)
 npx wrangler d1 execute DB --remote --file seed/demo.sql     # demo seller and users (skip on a real deployment, see SETUP_TOKEN)
 ```
 

@@ -50,6 +50,10 @@ export function Today(props: { boot: Boot }) {
   const [busy, setBusy] = useState(false);
   const [closeError, setCloseError] = useState<string | null>(null);
   const [links, setLinks] = useState<SellerLink[] | null>(null);
+  const [resetting, setResetting] = useState(false);
+  const [resetBusy, setResetBusy] = useState(false);
+  const [resetNote, setResetNote] = useState<string | null>(null);
+  const [resetError, setResetError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -76,6 +80,27 @@ export function Today(props: { boot: Boot }) {
       setClosing(false);
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function resetDemo() {
+    setResetBusy(true);
+    setResetError(null);
+    try {
+      const out = await api<{ removed: { links: number; payments: number; receipts: number } }>(
+        'POST',
+        '/api/demo/reset',
+        { confirm: true },
+      );
+      setResetNote(t.today.resetDone(out.removed.links, out.removed.payments, out.removed.receipts));
+      setResetting(false);
+      setLinks(await api<SellerLink[]>('GET', '/api/links'));
+      await load();
+    } catch (e) {
+      setResetting(false);
+      setResetError(errorText(e));
+    } finally {
+      setResetBusy(false);
     }
   }
 
@@ -356,6 +381,32 @@ export function Today(props: { boot: Boot }) {
           >
             <p>{t.today.closeBody}</p>
           </Confirm>
+          {props.boot.app.demo && (
+            <section aria-labelledby="demo-h" class="card">
+              <h2 id="demo-h">{t.today.demoData}</h2>
+              <p class="muted">{t.today.demoDataLead}</p>
+              <ErrorNote error={resetError} />
+              <p class="sr-only" role="status">
+                {resetNote ?? ''}
+              </p>
+              {resetNote && <p class="notice notice-ok">{resetNote}</p>}
+              <button type="button" class="btn btn-danger" onClick={() => setResetting(true)}>
+                {t.today.reset}
+              </button>
+              <Confirm
+                open={resetting}
+                title={t.today.resetTitle}
+                yes={t.today.resetYes}
+                no={t.today.resetNo}
+                danger
+                busy={resetBusy}
+                onYes={resetDemo}
+                onNo={() => setResetting(false)}
+              >
+                <p>{t.today.resetBody}</p>
+              </Confirm>
+            </section>
+          )}
           {props.boot.app.demo && <TryThis />}
         </>
       )}

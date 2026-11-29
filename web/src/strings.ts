@@ -132,6 +132,17 @@ export const t = {
     todayButton: 'Today',
     day: 'Day',
     sample: 'Add sample links',
+    demoData: 'Demo data',
+    demoDataLead:
+      'This demo is shared, so anyone who signs in as the owner sees what others did. It goes back to its starting data by itself every night at midnight Nairobi time. You can also reset it now.',
+    reset: 'Reset demo data',
+    resetTitle: 'Reset the demo?',
+    resetBody:
+      'This deletes every link, payment, receipt and closed day in the demo, and puts the three sample links back. Anyone with a payment open will lose it. It cannot be undone. The audit log is kept.',
+    resetYes: 'Yes, reset the demo',
+    resetNo: 'Keep the data',
+    resetDone: (links: number, payments: number, receipts: number) =>
+      `The demo is back to its starting data. Removed ${links} links, ${payments} payments and ${receipts} receipts.`,
     sampleNote: 'Demo only: adds three example links.',
   },
   outcome: {

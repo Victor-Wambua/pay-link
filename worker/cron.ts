@@ -1,5 +1,6 @@
 import { loadConfig, type Env } from './env';
 import { progressPayment, LATE_WATCH_MS, type PayCtx, type PaymentRow } from './services/payments';
+import { maybeNightlyReset } from './services/demo';
 import { runRetention } from './services/retention';
 import type { Deps } from './types';
 
@@ -14,6 +15,10 @@ export async function runCron(env: Env, deps: Deps): Promise<{ checked: number }
   const db = env.DB;
   const now = deps.now();
   const ctx: PayCtx = { db, cfg, gateway: deps.gateway(cfg), now: deps.now, ipHash: 'cron' };
+  // The reset comes first, so nothing is checked that it is about to delete.
+  // A demo deployment goes back to its seed once per Nairobi day, in the first run after midnight. This is the same
+  // every-minute trigger as everything else here: it adds no cron trigger.
+  await maybeNightlyReset({ db, cfg, now: deps.now, ipHash: 'cron' });
   const open = await db
     .prepare(
       `SELECT * FROM link_payments WHERE status IN ('requesting', 'pending') AND last_checked_at < ?

@@ -15,6 +15,7 @@ import {
 import { closeDay, dashboard, exportCsvFor, attentionList, paymentViews, requireDay } from '../services/insights';
 import { checkNote, getPayment, resolvePayment, type PaymentRow, type Resolution } from '../services/payments';
 import { listReports } from '../services/reports';
+import { resetDemo, seedSampleLinks } from '../services/demo';
 import type { AppEnv } from '../types';
 import { payCtx } from './public';
 
@@ -26,25 +27,6 @@ const linkCtx = (c: Context<AppEnv>): LinkCtx => ({
 });
 
 const STATUSES = ['requesting', 'pending', 'succeeded', 'failed', 'cancelled', 'timed_out', 'needs_review'];
-
-const SAMPLES = [
-  {
-    description: 'Black leather sandals',
-    amount_mode: 'fixed',
-    unit_amount: 1500,
-    use_mode: 'single',
-    internal_ref: 'Instagram DM',
-  },
-  {
-    description: 'Ankara tote bag',
-    amount_mode: 'fixed',
-    unit_amount: 800,
-    quantity: 2,
-    use_mode: 'multi',
-    max_uses: 10,
-  },
-  { description: 'Pay what you like', amount_mode: 'open', min_amount: 100, max_amount: 5000, use_mode: 'multi' },
-];
 
 export function sellerRoutes() {
   const r = new Hono<AppEnv>();
@@ -95,17 +77,20 @@ export function sellerRoutes() {
   /** Demo only: three example links, made through the normal path so they follow every rule. */
   r.post('/demo/sample-links', requireOwner, async (c) => {
     if (!c.var.cfg.demoMode) throw new ApiError(404, 'not_found', 'Sample links are only available in demo mode.');
-    const out = [];
-    for (const [i, s] of SAMPLES.entries()) {
-      const { link } = await createLink(
-        linkCtx(c),
-        c.var.auth,
-        `sample-${c.var.auth.seller.id}-${i}`.padEnd(16, '0'),
-        s,
-      );
-      out.push(sellerLinkView(link, c.var.deps.now()));
-    }
-    return c.json({ data: out }, 201);
+    return c.json({ data: await seedSampleLinks(linkCtx(c), c.var.auth) }, 201);
+  });
+
+  /**
+   * Demo only, owner only: puts the demo back to its seed (see worker/services/demo.ts). The body must say `confirm: true`:
+   * a stray call cannot wipe the demo.
+   */
+  r.post('/demo/reset', requireOwner, async (c) => {
+    if (!c.var.cfg.demoMode) throw new ApiError(404, 'not_found', 'Resetting is only available in demo mode.');
+    const body = await readJson(c.req.raw);
+    if (body.confirm !== true)
+      throw new ApiError(422, 'validation_error', 'Confirm that you want to reset the demo.', 'confirm');
+    const out = await resetDemo({ ...linkCtx(c) }, c.var.auth.user.id, 'manual');
+    return c.json({ data: out });
   });
 
   r.get('/payments', async (c) => {

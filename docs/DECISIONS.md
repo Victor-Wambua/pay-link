@@ -204,6 +204,27 @@ Playwright with axe, `fast-check` (property tests), `jsqr` (decodes the QR in a 
 vulnerabilities. Production licences: MIT, MIT, MIT (`npm run audit:deps`). No framework beyond Preact was added and none was
 needed. Lighthouse is run with `npx` and is not a dependency.
 
+## ADR 15. The demo resets itself
+
+**Context.** The demo is a shared Worker. The lead's review found two problems with that: leftover test links from earlier visitors (one named "test"), and "Close the day",
+which is irreversible, lets any visitor freeze the demo's figures for everyone. A per-visitor Reset (as on a static demo) does not apply because two devices must share state.
+
+**Options.** (a) Delete rows by hand with `wrangler d1 execute` when someone notices. (b) A second cron trigger for a nightly reset. (c) Reuse the existing every-minute trigger and
+have it reset once per Nairobi day, plus an owner-only button for an immediate reset.
+
+**Decision.** (c). The Worker's one Cron Trigger already runs every minute, so the nightly reset adds **no** trigger (the free plan allows 5 per account across all Workers).
+A one-row `demo_state` table remembers the Nairobi day of the last reset, so the first run after Nairobi midnight resets and later runs that night do not; a missed run is made up by the next.
+The first look on a deployment that has none recorded only records today, so a deploy never wipes data by surprise. The reset deletes links, payments, receipts, reports and closed days,
+clears counters and lockouts, restores the seller, and makes the sample links again; users, PINs, sessions and the audit log are kept and the audit log gains a `demo_reset` entry. It
+exists only when `DEMO_MODE` is `"true"`.
+
+**The hard part is the triggers.** Receipts, payments, links and day closes are undeletable by trigger, which is the point. Options: drop and recreate the triggers around the reset (a window
+in which they do not exist), or give the triggers one narrow exception. The exception is a flag (`demo_state.resetting`) read by the four delete triggers and set to 1 only inside the reset's
+one batch, which is a transaction. Nothing outside the batch can see it as 1, and a failed batch rolls it back (tested: a trigger that aborts midway leaves everything in place and the flag at 0).
+
+**Consequences.** A reset removes payments still waiting for a buyer; their pages then say the link cannot be found. It also removes other visitors' sample payments by design. The audit
+log grows without bound on a demo; retention of the audit log is not implemented. The Today screenshots in `docs/screenshots/` were taken before the "Demo data" card was added; the new state has its own image.
+
 ## What I would change with more time
 
 1. **Real seller identity.** The display name is set by whoever deploys the app and is shown as unverified. A real service needs

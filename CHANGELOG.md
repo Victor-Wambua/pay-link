@@ -3,6 +3,14 @@
 All notable changes to this project are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- The demo resets itself nightly at Nairobi midnight, using the existing every-minute cron trigger (no second trigger), and the owner can reset it from Today
+  (**Reset demo data**, with a confirm step). Both are refused outside demo mode and recorded in the audit log. Migration `0002_demo_reset.sql` (apply it before deploying).
+- `docs/OPERATIONS.md`.
+
 ## [0.1.1] - 2026-11-28
 
 ### Added
