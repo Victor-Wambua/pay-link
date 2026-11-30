@@ -56,7 +56,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       # Starts the local gateway stub and `wrangler dev` (fake .dev.vars from .dev.vars.example). No real gateway.
       - run: npm run test:e2e -- --project=phone
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report
@@ -78,7 +78,7 @@ jobs:
       - run: npx playwright test --project=firefox --project=webkit e2e/core.spec.ts
         env:
           ENGINES: all
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-engines-report
