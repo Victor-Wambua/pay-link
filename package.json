@@ -36,7 +36,7 @@
     "e2e:stub": "STUB_CALLBACK_MS=1500 STUB_CONFIRM_MS=2500 STUB_TIMEOUT_S=8 STUB_LATE_MS=3000 node scripts/gateway-stub.ts"
   },
   "dependencies": {
-    "hono": "^4.13.23",
+    "hono": "^5.0.0",
     "preact": "^11.2.0",
     "uqr": "^0.1.3"
   },
